@@ -1,7 +1,31 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { BookOpen, ChevronLeft, ChevronRight, Cpu, Globe2, Pause, Play, RotateCcw } from 'lucide-react';
-import { INSTITUTION_INFO, MEDIA_ASSETS, VIDEO_CHAPTERS } from '../data/fieldingData';
+import {
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Code2,
+  Cpu,
+  Globe2,
+  HeartHandshake,
+  Laptop,
+  Leaf,
+  Lightbulb,
+  Pause,
+  Play,
+  RotateCcw,
+  Trophy,
+} from 'lucide-react';
+import {
+  EDUCATIONAL_APPROACH,
+  EDUCATIONAL_APPROACH_SUMMARY,
+  EXTRACURRICULAR_CLUBS,
+  INSTITUTION_INFO,
+  MEDIA_ASSETS,
+  MISSION_VISION_VALUES,
+  VIDEO_CHAPTERS,
+} from '../data/fieldingData';
+import type { EducationalPillar, ExtracurricularClub } from '../types/portal';
 import { FieldingLogo } from './FieldingLogo';
 
 interface AboutEditorialSectionProps {
@@ -9,11 +33,33 @@ interface AboutEditorialSectionProps {
   onOpenTour: () => void;
 }
 
+type AboutTabId = 'enfoque' | 'valores' | 'clubes';
+
+const APPROACH_ICONS: Record<
+  EducationalPillar['icon'],
+  React.ComponentType<{ className?: string }>
+> = {
+  projects: Lightbulb,
+  social: HeartHandshake,
+  tech: Laptop,
+};
+
+const CLUB_ICONS: Record<
+  ExtracurricularClub['icon'],
+  React.ComponentType<{ className?: string }>
+> = {
+  code: Code2,
+  language: Globe2,
+  robotics: Cpu,
+  eco: Leaf,
+  sports: Trophy,
+};
+
 export const AboutEditorialSection: React.FC<AboutEditorialSectionProps> = ({
   onOpenPortal,
   onOpenTour,
 }) => {
-  const [expandedOverview, setExpandedOverview] = useState(false);
+  const [activeTab, setActiveTab] = useState<AboutTabId>('enfoque');
   const [isVideoActive, setIsVideoActive] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [chapterIndex, setChapterIndex] = useState(0);
@@ -32,6 +78,13 @@ export const AboutEditorialSection: React.FC<AboutEditorialSectionProps> = ({
   const handleStartVideo = () => {
     setIsVideoActive(true);
     setIsPlaying(true);
+  };
+
+  const handleScrollToPillars = () => {
+    const el = document.getElementById('enfoque-educativo');
+    if (el) {
+      el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    }
   };
 
   return (
@@ -57,7 +110,7 @@ export const AboutEditorialSection: React.FC<AboutEditorialSectionProps> = ({
           </h2>
 
           <p className="mt-5 text-sm text-[#334155] leading-relaxed lg:hidden">
-            Primaria y Secundaria Comunitaria Vocacional en Sucre, Bolivia.
+            {INSTITUTION_INFO.levels} en Sucre, Bolivia.
           </p>
         </div>
 
@@ -76,23 +129,22 @@ export const AboutEditorialSection: React.FC<AboutEditorialSectionProps> = ({
           </div>
 
           {/* Explanatory copy + Solid Fielding Gold CTA button (aligned beneath right photo) */}
-          <div className="px-6 sm:px-10 lg:px-16 pt-10 pb-14 lg:pt-14 lg:pb-20 max-w-2xl">
+          <div className="px-6 sm:px-10 lg:px-16 pt-10 pb-12 lg:pt-14 lg:pb-16 max-w-2xl">
             <p className="text-[15px] sm:text-base text-[#334155] leading-[1.75]">
               En el <strong>Colegio Fielding Bolivia</strong> entendemos que una institución
               educativa sobresaliente evoluciona constantemente para preparar a cada estudiante
-              para la vida real. Nuestro enfoque pedagógico integra el currículo oficial boliviano
-              con enseñanza transversal de inglés por niveles MCER, robótica educativa y
-              acompañamiento familiar transparente en tiempo real.
+              para la vida real. Nuestro enfoque pedagógico integra metodologías STEAM, conciencia
+              ambiental, enseñanza transversal del idioma inglés por niveles MCER y seguimiento
+              familiar transparente con Fielding App.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <button
                 type="button"
-                onClick={() => setExpandedOverview((prev) => !prev)}
-                aria-expanded={expandedOverview}
+                onClick={handleScrollToPillars}
                 className="bg-[#d6a427] hover:bg-[#c0901b] active:scale-[0.985] text-[#112e16] font-heading text-xs font-bold uppercase tracking-[0.16em] px-10 py-4 transition-all duration-200"
               >
-                {expandedOverview ? 'OCULTAR RESUMEN' : 'SABER MÁS'}
+                SABER MÁS
               </button>
 
               <button
@@ -103,59 +155,219 @@ export const AboutEditorialSection: React.FC<AboutEditorialSectionProps> = ({
                 EXPLORAR FIELDING APP
               </button>
             </div>
+          </div>
+        </div>
+      </div>
 
-            {/* Expandable Academic Pillars Dossier */}
-            <AnimatePresence>
-              {expandedOverview && (
-                <motion.div
-                  initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-                  transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden"
-                >
-                  <div className="mt-8 pt-8 border-t border-[#C8CDD2]/70 grid grid-cols-1 sm:grid-cols-3 gap-5">
-                    <div className="bg-white p-5 border border-[#C8CDD2]/65">
-                      <BookOpen className="w-5 h-5 text-[#266b31]" />
-                      <h3 className="mt-3 font-heading text-xs font-bold uppercase tracking-wider text-[#1b4e23]">
-                        Primaria y Secundaria
-                      </h3>
-                      <p className="mt-2 text-xs text-[#334155] leading-relaxed">
-                        Evaluación integral 4D (Ser, Saber, Hacer, Decidir) y matriz oficial SIGED.
-                      </p>
-                    </div>
-                    <div className="bg-white p-5 border border-[#C8CDD2]/65">
-                      <Globe2 className="w-5 h-5 text-[#266b31]" />
-                      <h3 className="mt-3 font-heading text-xs font-bold uppercase tracking-wider text-[#1b4e23]">
-                        Inglés MCER A1–C1
-                      </h3>
-                      <p className="mt-2 text-xs text-[#334155] leading-relaxed">
-                        Grupos transversales por nivel comunicativo, ferias culturales y oratoria.
-                      </p>
-                    </div>
-                    <div className="bg-white p-5 border border-[#C8CDD2]/65">
-                      <Cpu className="w-5 h-5 text-[#266b31]" />
-                      <h3 className="mt-3 font-heading text-xs font-bold uppercase tracking-wider text-[#1b4e23]">
-                        Robótica y Ciencia
-                      </h3>
-                      <p className="mt-2 text-xs text-[#334155] leading-relaxed">
-                        Talleres prácticos de electrónica, programación y olimpiadas científicas.
-                      </p>
-                    </div>
+      {/* Part 1.5: Rescued Institutional Dossier — Enfoque Educativo, Valores y Clubes Extracurriculares */}
+      <div
+        id="enfoque-educativo"
+        className="scroll-mt-24 max-w-[1440px] mx-auto px-6 sm:px-10 lg:pl-20 xl:pl-24 lg:pr-14 pb-16 lg:pb-20"
+      >
+        <div className="bg-white border border-[#C8CDD2]/75 p-6 sm:p-10 lg:p-12">
+          {/* Editorial Tab Header */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#C8CDD2]/60">
+            <div>
+              <p className="font-heading text-[11px] font-bold uppercase tracking-[0.2em] text-[#266b31]">
+                PROPUESTA ACADÉMICA E IDENTIDAD
+              </p>
+              <h3 className="mt-2 font-heading text-2xl sm:text-3xl font-semibold tracking-[-0.015em] text-[#0f172a]">
+                Enfoque Educativo, <span className="text-[#266b31]">Valores</span> y Clubes
+              </h3>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Secciones de la propuesta académica del Colegio Fielding Bolivia"
+              className="flex flex-wrap gap-2"
+            >
+              {(
+                [
+                  { id: 'enfoque', label: 'Enfoque Educativo' },
+                  { id: 'valores', label: 'Misión y Valores' },
+                  { id: 'clubes', label: 'Clubes y Actividades' },
+                ] as const
+              ).map((tab) => {
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`font-heading text-[11px] font-bold uppercase tracking-[0.14em] px-5 py-3 border transition-all duration-200 ${
+                      isActive
+                        ? 'bg-[#1b4e23] text-white border-[#1b4e23]'
+                        : 'bg-[#FAFAF0] text-[#334155] border-[#C8CDD2]/80 hover:border-[#266b31] hover:text-[#1b4e23]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Dynamic Tab Content */}
+          <AnimatePresence mode="wait">
+            {activeTab === 'enfoque' && (
+              <motion.div
+                key="tab-enfoque"
+                role="tabpanel"
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="pt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
+              >
+                <div className="lg:col-span-7 space-y-4">
+                  <p className="text-sm sm:text-[15px] text-[#334155] leading-relaxed mb-5">
+                    {EDUCATIONAL_APPROACH_SUMMARY}
+                  </p>
+
+                  {EDUCATIONAL_APPROACH.map((pillar) => {
+                    const Icon = APPROACH_ICONS[pillar.icon];
+                    return (
+                      <div
+                        key={pillar.id}
+                        className="flex items-start gap-4 bg-[#FAFAF0] border border-[#C8CDD2]/65 p-5 hover:border-[#266b31]/70 transition-colors"
+                      >
+                        <div className="w-11 h-11 bg-[#1b4e23] text-[#d6a427] inline-flex items-center justify-center shrink-0">
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <h4 className="font-heading text-sm sm:text-base font-bold text-[#0f172a]">
+                            {pillar.title}
+                          </h4>
+                          <p className="mt-1 text-xs sm:text-[13.5px] text-[#334155] leading-relaxed">
+                            {pillar.description}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="lg:col-span-5">
+                  <div className="relative overflow-hidden border-l-[6px] border-b-[6px] border-[#266b31] bg-[#133818]">
+                    <img
+                      src={MEDIA_ASSETS.enfoqueSteam.src}
+                      alt={MEDIA_ASSETS.enfoqueSteam.alt}
+                      loading="lazy"
+                      className="w-full aspect-[16/10] object-cover"
+                    />
                   </div>
-                  <div className="mt-4">
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                    <span className="font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[#266b31]">
+                      Metodología STEAM • Inicial, Primaria y Secundaria
+                    </span>
                     <button
                       type="button"
                       onClick={onOpenTour}
-                      className="text-xs font-heading font-bold uppercase tracking-wider text-[#266b31] hover:underline"
+                      className="font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[#1b4e23] hover:text-[#266b31] editorial-underline"
                     >
-                      Solicitar entrevista pedagógica en Sucre →
+                      Agendar visita →
                     </button>
                   </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+                </div>
+              </motion.div>
+            )}
+
+            {activeTab === 'valores' && (
+              <motion.div
+                key="tab-valores"
+                role="tabpanel"
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="pt-8 grid grid-cols-1 lg:grid-cols-12 gap-6"
+              >
+                <div className="lg:col-span-4 bg-[#FAFAF0] border border-[#C8CDD2]/65 p-6">
+                  <p className="font-heading text-xs font-extrabold uppercase tracking-[0.18em] text-[#266b31]">
+                    MISIÓN
+                  </p>
+                  <p className="mt-3 text-sm text-[#334155] leading-[1.75]">
+                    {MISSION_VISION_VALUES.mission}
+                  </p>
+                </div>
+
+                <div className="lg:col-span-4 bg-[#FAFAF0] border border-[#C8CDD2]/65 p-6">
+                  <p className="font-heading text-xs font-extrabold uppercase tracking-[0.18em] text-[#266b31]">
+                    VISIÓN
+                  </p>
+                  <p className="mt-3 text-sm text-[#334155] leading-[1.75]">
+                    {MISSION_VISION_VALUES.vision}
+                  </p>
+                </div>
+
+                <div className="lg:col-span-4 bg-[#1b4e23] text-white p-6 flex flex-col justify-between">
+                  <div>
+                    <p className="font-heading text-xs font-extrabold uppercase tracking-[0.18em] text-[#d6a427]">
+                      NUESTROS VALORES
+                    </p>
+                    <ul className="mt-4 space-y-3">
+                      {MISSION_VISION_VALUES.values.map((val) => (
+                        <li key={val} className="flex items-center gap-3 text-sm text-[#FAFAF0]">
+                          <CheckCircle2 className="w-4 h-4 text-[#d6a427] shrink-0" />
+                          <span className="font-medium">{val}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <p className="mt-6 pt-4 border-t border-white/15 font-script text-xl font-bold text-[#d6a427]">
+                    {INSTITUTION_INFO.motto}
+                  </p>
+                </div>
+              </motion.div>
+            )}
+
+            {activeTab === 'clubes' && (
+              <motion.div
+                key="tab-clubes"
+                role="tabpanel"
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="pt-8"
+              >
+                <p className="text-sm sm:text-[15px] text-[#334155] leading-relaxed max-w-3xl mb-6">
+                  Ofrecemos una variada agenda de clubes y actividades extracurriculares diseñadas
+                  para potenciar las habilidades tecnológicas, lingüísticas, ecológicas, deportivas
+                  y culturales de nuestros estudiantes.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {EXTRACURRICULAR_CLUBS.map((club) => {
+                    const Icon = CLUB_ICONS[club.icon];
+                    return (
+                      <div
+                        key={club.id}
+                        className="bg-[#FAFAF0] border border-[#C8CDD2]/70 hover:border-[#266b31] p-6 transition-colors flex flex-col"
+                      >
+                        <div className="flex items-center justify-between gap-3 mb-4">
+                          <span className="w-10 h-10 bg-[#d6a427] text-[#112e16] inline-flex items-center justify-center">
+                            <Icon className="w-5 h-5" />
+                          </span>
+                          <span className="font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-[#266b31]">
+                            {club.category}
+                          </span>
+                        </div>
+                        <h4 className="font-heading text-sm font-extrabold uppercase tracking-wide text-[#0f172a]">
+                          {club.name}
+                        </h4>
+                        <p className="mt-2 text-xs sm:text-[13.5px] text-[#334155] leading-relaxed flex-1">
+                          {club.description}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
 

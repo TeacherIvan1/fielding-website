@@ -3,6 +3,7 @@ import { MotionConfig } from 'framer-motion';
 import { AboutEditorialSection } from './components/AboutEditorialSection';
 import { AdmissionsSection } from './components/AdmissionsSection';
 import { DownloadGuideSection } from './components/DownloadGuideSection';
+import { FloatingSocialRail } from './components/FloatingSocialRail';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroCarousel } from './components/HeroCarousel';
@@ -147,6 +148,9 @@ export function App() {
         onOpenPortal={() => setPortalOpen(true)}
         onOpenNewsArchive={() => setArchiveOpen(true)}
       />
+
+      {/* Subtle Official Social Media Rail (Facebook, Instagram, TikTok — z-30, hidden on print) */}
+      <FloatingSocialRail />
 
       {/* Functional Interactive Modals */}
       <SearchModal

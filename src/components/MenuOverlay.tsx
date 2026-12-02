@@ -1,8 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
-import { INSTITUTION_INFO, NAV_SECTIONS, QUICK_LINKS } from '../data/fieldingData';
+import { ArrowUpRight } from 'lucide-react';
+import {
+  INSTITUTION_INFO,
+  NAV_SECTIONS,
+  OFFICIAL_SOCIAL_LINKS,
+  QUICK_LINKS,
+} from '../data/fieldingData';
 import type { NavSubItem, QuickLinkItem } from '../types/portal';
+import { SocialIcon } from './SocialIcons';
 
 interface MenuOverlayProps {
   open: boolean;
@@ -235,43 +241,20 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
           {/* Bottom contact & social utility strip */}
           <div className="border-t border-[#C8CDD2]/60 bg-white">
             <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div className="flex items-center gap-4 text-[#0f172a]">
-                <a
-                  href="https://www.facebook.com/"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Facebook de Colegio Fielding Bolivia"
-                  className="w-9 h-9 inline-flex items-center justify-center hover:text-[#266b31] transition-colors"
-                >
-                  <Facebook className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://www.instagram.com/"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Instagram de Colegio Fielding Bolivia"
-                  className="w-9 h-9 inline-flex items-center justify-center hover:text-[#266b31] transition-colors"
-                >
-                  <Instagram className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://www.youtube.com/"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="YouTube de Colegio Fielding Bolivia"
-                  className="w-9 h-9 inline-flex items-center justify-center hover:text-[#266b31] transition-colors"
-                >
-                  <Youtube className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://www.linkedin.com/"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="LinkedIn de Colegio Fielding Bolivia"
-                  className="w-9 h-9 inline-flex items-center justify-center hover:text-[#266b31] transition-colors"
-                >
-                  <Linkedin className="w-4 h-4" />
-                </a>
+              <div className="flex items-center gap-3 text-[#0f172a]">
+                {OFFICIAL_SOCIAL_LINKS.map((social) => (
+                  <a
+                    key={social.id}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.ariaLabel}
+                    title={`${social.label} • ${social.handle}`}
+                    className="w-9 h-9 inline-flex items-center justify-center hover:text-[#266b31] transition-colors"
+                  >
+                    <SocialIcon platform={social.id} className="w-4 h-4" />
+                  </a>
+                ))}
               </div>
 
               <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-[#334155]">
@@ -279,6 +262,12 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                   {INSTITUTION_INFO.name}
                 </span>
                 <span>{INSTITUTION_INFO.address}</span>
+                <a
+                  href={INSTITUTION_INFO.phoneHref}
+                  className="font-semibold text-[#0f172a] hover:text-[#266b31] tabular-nums"
+                >
+                  Tel. {INSTITUTION_INFO.phone}
+                </a>
                 <span>{INSTITUTION_INFO.hours}</span>
                 <a
                   href={`mailto:${INSTITUTION_INFO.email}`}

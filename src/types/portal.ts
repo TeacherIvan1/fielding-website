@@ -11,6 +11,22 @@ export interface MediaAssetRef {
   credit?: string;
 }
 
+export type SocialPlatform = 'facebook' | 'instagram' | 'tiktok';
+
+export interface SocialLink {
+  id: SocialPlatform;
+  label: string;
+  handle: string;
+  url: string;
+  ariaLabel: string;
+}
+
+export interface OfficialExternalLink {
+  id: string;
+  label: string;
+  url: string;
+}
+
 export interface HeroSlide {
   id: string;
   indexNumber: number;
@@ -32,6 +48,39 @@ export interface PillarCard {
   targetSectionId: string;
   actionType?: 'scroll' | 'tour' | 'portal';
   media: MediaAssetRef;
+}
+
+export interface EducationalPillar {
+  id: string;
+  title: string;
+  description: string;
+  icon: 'projects' | 'social' | 'tech';
+}
+
+export interface ExtracurricularClub {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  icon: 'code' | 'language' | 'robotics' | 'eco' | 'sports';
+}
+
+export interface AdmissionStep {
+  stepNumber: number;
+  title: string;
+  description: string;
+  documents?: string[];
+  icon: 'form' | 'docs' | 'payment' | 'interview';
+}
+
+export type AdmissionTrackId = 'nuevo' | 'traslado' | 'regular';
+
+export interface AdmissionTrack {
+  id: AdmissionTrackId;
+  label: string;
+  badge: string;
+  summary: string;
+  steps: AdmissionStep[];
 }
 
 export type NewsEventKind = 'NOTICIA' | 'EVENTO';

@@ -1,33 +1,274 @@
 import type {
+  AdmissionTrack,
   DownloadableGuide,
+  EducationalPillar,
+  ExtracurricularClub,
   FieldingAppRole,
   HeroSlide,
   MediaAssetRef,
   NavSection,
   NewsEventItem,
+  OfficialExternalLink,
   PillarCard,
   QuickLinkItem,
+  SocialLink,
   VideoChapter,
 } from '../types/portal';
 
 export const FIELDING_APP_URL =
   import.meta.env.VITE_FIELDING_APP_URL || 'https://teacherivan1.github.io/fielding-project/';
 
+export const OFFICIAL_SOCIAL_LINKS: readonly SocialLink[] = [
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    handle: '/ColegioFielding',
+    url: 'https://www.facebook.com/ColegioFielding/',
+    ariaLabel: 'Visitar página oficial de Colegio Fielding Bolivia en Facebook',
+  },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    handle: '@colegio_fielding',
+    url: 'https://www.instagram.com/colegio_fielding/',
+    ariaLabel: 'Visitar perfil oficial de Colegio Fielding Bolivia en Instagram',
+  },
+  {
+    id: 'tiktok',
+    label: 'TikTok',
+    handle: '@colegiofielding',
+    url: 'https://www.tiktok.com/@colegiofielding',
+    ariaLabel: 'Visitar perfil oficial de Colegio Fielding Bolivia en TikTok',
+  },
+] as const;
+
+export const OFFICIAL_EDUCATION_LINKS: readonly OfficialExternalLink[] = [
+  {
+    id: 'minedu',
+    label: 'Ministerio de Educación',
+    url: 'https://www.minedu.gob.bo/',
+  },
+  {
+    id: 'dde-chuquisaca',
+    label: 'Dirección Departamental de Educación de Chuquisaca',
+    url: 'https://ddechuquisaca.gob.bo/',
+  },
+] as const;
+
 export const INSTITUTION_INFO = {
   name: 'Colegio Fielding Bolivia',
   shortName: 'Fielding Bolivia',
   city: 'Sucre, Chuquisaca, Bolivia',
-  address: 'Zona Central • Sucre, Chuquisaca, Bolivia',
-  email: 'admisiones@fielding.edu.bo',
-  supportEmail: 'soporte@fielding.edu.bo',
-  hours: 'Lunes a Viernes • 07:45 a 16:30',
+  street: 'Arenales #330',
+  address: 'Arenales #330 • Sucre, Bolivia',
+  phone: '72893007',
+  phoneHref: 'tel:+59172893007',
+  email: 'colegiofielding@gmail.com',
+  supportEmail: 'colegiofielding@gmail.com',
+  hours: 'Lunes – Viernes: 8:00 a 13:00',
   motto: 'Una Educación para la Vida',
   anniversaryLabel: '6 AÑOS',
   anniversarySub: '2020 – 2026',
   copyrightYear: 2026,
-  levels: 'Primaria y Secundaria Comunitaria Vocacional',
+  levels: 'Inicial, Primaria y Secundaria Comunitaria Vocacional',
   academicYear: 'Gestión 2027',
 };
+
+export const MISSION_VISION_VALUES = {
+  mission:
+    'Una institución educativa que brinda educación de calidad, referente en la educación ambiental, enseñanza del idioma inglés y formación por competencias, con una comunidad educativa de excelencia generadora de espacios de aprendizaje significativos e innovadores para contribuir al desarrollo de la sociedad.',
+  vision:
+    'Formar bachilleres hombres y mujeres de excelencia integral, con altos estándares de formación académica y proyección profesional para la vida, conscientes del cuidado ambiental, bilingües y con fuertes competencias en lenguaje, matemáticas y aplicación tecnológica.',
+  values: [
+    'Conciencia ambiental',
+    'Compromiso con la excelencia',
+    'Superación constante',
+    'Competitividad',
+    'Compromiso social',
+  ] as const,
+};
+
+export const EDUCATIONAL_APPROACH_SUMMARY =
+  'En el Colegio Fielding adoptamos un enfoque educativo integral orientado al desarrollo de habilidades. Implementamos metodologías STEAM que fomentan el pensamiento crítico, la creatividad, el cuidado ambiental y la resolución de problemas reales en nuestros estudiantes.';
+
+export const EDUCATIONAL_APPROACH: readonly EducationalPillar[] = [
+  {
+    id: 'abp',
+    title: 'Aprendizaje Basado en Proyectos',
+    description:
+      'Los estudiantes conectan teoría y práctica mediante proyectos interdisciplinarios STEAM, ferias científicas y retos del mundo real.',
+    icon: 'projects',
+  },
+  {
+    id: 'habilidades-socioemocionales',
+    title: 'Desarrollo de Habilidades Sociales y Emocionales',
+    description:
+      'Fomentamos empatía, liderazgo solidario, trabajo en equipo, autonomía y gestión emocional desde el nivel inicial hasta secundaria.',
+    icon: 'social',
+  },
+  {
+    id: 'innovacion-tecnologica',
+    title: 'Innovación Tecnológica y Herramientas Digitales',
+    description:
+      'Integramos computación, robótica educativa y seguimiento escolar transparente mediante la plataforma Fielding App.',
+    icon: 'tech',
+  },
+] as const;
+
+export const EXTRACURRICULAR_CLUBS: readonly ExtracurricularClub[] = [
+  {
+    id: 'club-computacion',
+    name: 'Club de Computación',
+    category: 'Tecnología',
+    description:
+      'Desarrolla habilidades en programación, lógica digital y herramientas tecnológicas preparando a los estudiantes para el futuro.',
+    icon: 'code',
+  },
+  {
+    id: 'club-ingles',
+    name: 'Club de Inglés',
+    category: 'Idiomas MCER',
+    description:
+      'Refuerza la fluidez oral y las competencias lingüísticas con estándares internacionales del Marco Común Europeo (A1–C1).',
+    icon: 'language',
+  },
+  {
+    id: 'club-robotica',
+    name: 'Club de Robótica',
+    category: 'STEAM',
+    description:
+      'Potencia la creatividad, la electrónica y la resolución de problemas mediante prototipos y torneos intercolegiales.',
+    icon: 'robotics',
+  },
+  {
+    id: 'brigada-ecologica',
+    name: 'Brigada Ecológica',
+    category: 'Sostenibilidad',
+    description:
+      'Promueve la conciencia ambiental, el reciclaje creativo (Reciclo Emprende) y acciones sostenibles en la comunidad.',
+    icon: 'eco',
+  },
+  {
+    id: 'deportes-cultura',
+    name: 'Deportes y Cultura',
+    category: 'Formación Integral',
+    description:
+      'Disciplinas deportivas competitivas (basketball, tenis de mesa), teatro escolar, oratoria y ferias culturales.',
+    icon: 'sports',
+  },
+] as const;
+
+export const ADMISSION_TRACKS_2027: readonly AdmissionTrack[] = [
+  {
+    id: 'nuevo',
+    label: 'ALUMNO NUEVO',
+    badge: '4 Pasos • Gestión 2027',
+    summary:
+      'Estudiantes que ingresan por primera vez a nuestra comunidad educativa en Nivel Inicial, Primario o Secundario.',
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Preinscripción 2027',
+        description:
+          'Llenar el formulario de preinscripción 2027 en línea con los datos del estudiante y contacto familiar.',
+        icon: 'form',
+      },
+      {
+        stepNumber: 2,
+        title: 'Entrega de documentos',
+        description: 'Presentar en Secretaría (Arenales #330) la documentación oficial requerida:',
+        documents: [
+          'Libreta Original del curso anterior (segunda sección)',
+          'Certificado de Nacimiento original',
+          'Fotocopia del CI del estudiante',
+          'Fotocopia del CI de los padres o tutores',
+          'Libreta de notas',
+        ],
+        icon: 'docs',
+      },
+      {
+        stepNumber: 3,
+        title: 'Pago de primera mensualidad',
+        description:
+          'Completa el pago correspondiente a la primera mensualidad presentando el voucher de depósito en administración.',
+        icon: 'payment',
+      },
+      {
+        stepNumber: 4,
+        title: 'Entrevista personal',
+        description:
+          'Se programa una entrevista personal con los padres de familia junto a coordinación académica y psicología.',
+        icon: 'interview',
+      },
+    ],
+  },
+  {
+    id: 'traslado',
+    label: 'ALUMNO TRASLADO',
+    badge: 'Transferencia RUDE',
+    summary:
+      'Estudiantes provenientes de otra unidad educativa que continúan su formación académica en Colegio Fielding Bolivia.',
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Preinscripción 2027',
+        description:
+          'Completar el formulario de preinscripción 2027 indicando el curso y unidad educativa de procedencia.',
+        icon: 'form',
+      },
+      {
+        stepNumber: 2,
+        title: 'Documentos de traslado',
+        description: 'Entregar en Secretaría la carpeta completa para validación de código RUDE:',
+        documents: [
+          'Libreta Original del curso anterior',
+          'Certificado de Nacimiento original',
+          'Fotocopia del CI del estudiante',
+          'Fotocopia del CI de los padres o tutores',
+          'Libreta de notas y boletín actualizado',
+        ],
+        icon: 'docs',
+      },
+      {
+        stepNumber: 3,
+        title: 'Pago de primera mensualidad',
+        description:
+          'Registrar la reserva de plaza mediante el pago de la primera mensualidad presentando el voucher de depósito.',
+        icon: 'payment',
+      },
+      {
+        stepNumber: 4,
+        title: 'Entrevista y ubicación MCER',
+        description:
+          'Entrevista personal con padres y coordinación/psicología, más valoración diagnóstica de nivel de inglés.',
+        icon: 'interview',
+      },
+    ],
+  },
+  {
+    id: 'regular',
+    label: 'ALUMNO REGULAR (Actual)',
+    badge: 'Ratificación 2027',
+    summary:
+      'Estudiantes actualmente inscritos en el Colegio Fielding Bolivia que renuevan su cupo para la Gestión 2027.',
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Ratificación de Preinscripción 2027',
+        description:
+          'Llenar el formulario de preinscripción 2027 para confirmar continuidad de cupo y actualizar datos de contacto familiar.',
+        icon: 'form',
+      },
+      {
+        stepNumber: 2,
+        title: 'Confirmación en Secretaría',
+        description:
+          'Presentar voucher de primera mensualidad en horario de atención (Lunes – Viernes 8:00 a 13:00, Arenales #330) para activar el curso en Fielding App.',
+        icon: 'payment',
+      },
+    ],
+  },
+] as const;
 
 export const MEDIA_ASSETS: Record<string, MediaAssetRef> = {
   logoFull: {
@@ -93,6 +334,15 @@ export const MEDIA_ASSETS: Record<string, MediaAssetRef> = {
     aspectRatio: '16:10',
     origin: 'enhanced-real',
   },
+  enfoqueSteam: {
+    id: 'enfoque-steam',
+    src: './images/editorial/enfoque-steam.jpg',
+    refPath: 'images-ref/editorial/enfoque-steam.jpg',
+    alt: 'Estudiantes del Colegio Fielding Bolivia exponiendo proyectos STEAM y reciclaje creativo ante docentes',
+    category: 'editorial',
+    aspectRatio: '16:10',
+    origin: 'enhanced-real',
+  },
   videoPoster: {
     id: 'video-poster',
     src: './images/editorial/video-poster.jpg',
@@ -135,6 +385,33 @@ export const MEDIA_ASSETS: Record<string, MediaAssetRef> = {
     refPath: 'images-ref/editorial/pillar-noticias.jpg',
     alt: 'Estudiantes de nivel primaria en presentación artística y teatral escolar',
     category: 'editorial',
+    aspectRatio: '16:10',
+    origin: 'enhanced-real',
+  },
+  newsReciclo: {
+    id: 'news-reciclo',
+    src: './images/news/news-reciclo-emprende.jpg',
+    refPath: 'images-ref/news/news-reciclo-emprende.jpg',
+    alt: 'Docentes y autoridades del Colegio Fielding Bolivia en la iniciativa ambiental Reciclo Emprende 2026',
+    category: 'news',
+    aspectRatio: '16:10',
+    origin: 'enhanced-real',
+  },
+  newsMateoBasketball: {
+    id: 'news-mateo-basketball',
+    src: './images/news/news-mateo-basketball.jpg',
+    refPath: 'images-ref/news/news-mateo-basketball.jpg',
+    alt: 'Mateo Pinaya y delegación deportiva celebrando con trofeo y medallas de basketball junto a dirección y familia',
+    category: 'news',
+    aspectRatio: '16:10',
+    origin: 'enhanced-real',
+  },
+  newsMatematicas: {
+    id: 'news-matematicas',
+    src: './images/news/news-feria-matematicas.jpg',
+    refPath: 'images-ref/news/news-feria-matematicas.jpg',
+    alt: 'Estudiantes del Colegio Fielding Bolivia participando activamente en la Feria de Matemáticas Nivel Primario',
+    category: 'news',
     aspectRatio: '16:10',
     origin: 'enhanced-real',
   },
@@ -187,7 +464,7 @@ export const MEDIA_ASSETS: Record<string, MediaAssetRef> = {
     id: 'news-mistrowic',
     src: './images/news/news-robotica-mistrowic.jpg',
     refPath: 'images-ref/news/news-robotica-mistrowic.jpg',
-    alt: 'Equipo estudiantil de robótica del Colegio Fielding Bolivia en el Campeonato Distrital MISTROWIC',
+    alt: 'Equipo estudiantil de robótica del Colegio Fielding Bolivia en el Concurso Intercolegial de Robótica',
     category: 'news',
     aspectRatio: '16:10',
     origin: 'enhanced-real',
@@ -207,11 +484,11 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-1',
     indexNumber: 1,
-    eyebrow: 'UNIDAD EDUCATIVA EN SUCRE, BOLIVIA • PRIMARIA Y SECUNDARIA',
+    eyebrow: 'UNIDAD EDUCATIVA EN SUCRE, BOLIVIA • INICIAL, PRIMARIA Y SECUNDARIA',
     title: 'COLEGIO FIELDING BOLIVIA',
     motto: 'Una Educación para la Vida',
     subtitle:
-      'Formación integral con excelencia académica, inglés por niveles MCER y acompañamiento cercano para cada familia.',
+      'Formación integral con excelencia académica, conciencia ambiental, inglés por niveles MCER y acompañamiento cercano.',
     ctaLabel: 'CONOCER MÁS',
     ctaAction: 'about',
     media: MEDIA_ASSETS.heroCommunity,
@@ -219,10 +496,10 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-2',
     indexNumber: 2,
-    eyebrow: 'COLEGIO FIELDING BOLIVIA • SUCRE',
+    eyebrow: 'COLEGIO FIELDING BOLIVIA • ARENALES #330, SUCRE',
     title: 'EXPLORA NUESTRO CAMPUS',
     subtitle:
-      'Espacios luminosos, patios seguros, laboratorios equipados y ambientes diseñados para el aprendizaje activo.',
+      'Espacios luminosos, aulas colaborativas, laboratorios STEAM y ambientes seguros para el aprendizaje activo.',
     ctaLabel: 'EXPLORAR EL CAMPUS',
     ctaAction: 'tour',
     media: MEDIA_ASSETS.heroCampus,
@@ -230,10 +507,10 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-3',
     indexNumber: 3,
-    eyebrow: 'CIENCIA, TECNOLOGÍA Y PRODUCCIÓN',
+    eyebrow: 'METODOLOGÍA STEAM, ROBÓTICA Y CLUBES',
     title: 'INNOVACIÓN Y ROBÓTICA',
     subtitle:
-      'Talleres de electrónica, programación y robótica competitiva con campeones locales y nacionales.',
+      'Club de Robótica, Club de Computación y preparación para concursos intercolegiales y olimpiadas científicas.',
     ctaLabel: 'COMUNICADOS',
     ctaAction: 'news',
     media: MEDIA_ASSETS.heroRobotics,
@@ -241,10 +518,10 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-4',
     indexNumber: 4,
-    eyebrow: 'INGLÉS POR NIVELES MCER A1 – C1 • GESTIÓN 2027',
+    eyebrow: 'PREINSCRIPCIONES ABIERTAS • GESTIÓN 2027',
     title: 'ADMISIONES ABIERTAS',
     subtitle:
-      'Agenda una visita personalizada, conoce nuestro proyecto educativo y reserva tu cupo para la Gestión 2027.',
+      'Completa tu preinscripción en línea, revisa los requisitos 2027 y agenda una visita personalizada con tu familia.',
     ctaLabel: 'ADMISIONES',
     ctaAction: 'admissions',
     media: MEDIA_ASSETS.heroBilingual,
@@ -257,7 +534,7 @@ export const PILLAR_CARDS: PillarCard[] = [
     category: 'NOSOTROS',
     leadText: 'Una Historia de',
     featuredTitle: 'EXCELENCIA',
-    description: 'Identidad, valores humanos y seis años formando estudiantes comprometidos en Sucre.',
+    description: 'Misión, visión, valores ambientales y seis años formando líderes en Sucre.',
     targetSectionId: 'sobre-nosotros',
     actionType: 'scroll',
     media: MEDIA_ASSETS.pillarNosotros,
@@ -267,8 +544,8 @@ export const PILLAR_CARDS: PillarCard[] = [
     category: 'PROPUESTA ACADÉMICA',
     leadText: 'Nuestro',
     featuredTitle: 'CURRÍCULO',
-    description: 'Primaria, Secundaria, Inglés MCER A1–C1, Robótica y plataforma Fielding App.',
-    targetSectionId: 'video-institucional',
+    description: 'Enfoque STEAM, Club de Computación, Club de Inglés MCER y Fielding App.',
+    targetSectionId: 'enfoque-educativo',
     actionType: 'scroll',
     media: MEDIA_ASSETS.pillarAcademico,
   },
@@ -277,7 +554,7 @@ export const PILLAR_CARDS: PillarCard[] = [
     category: 'ADMISIONES ONLINE',
     leadText: 'Únete a Nuestra',
     featuredTitle: 'FAMILIA',
-    description: 'Recorre nuestras instalaciones e inicia el proceso de inscripción para la Gestión 2027.',
+    description: 'Preinscripción Gestión 2027 y requisitos para Alumno Nuevo, Traslado y Regular.',
     targetSectionId: 'admisiones',
     actionType: 'scroll',
     media: MEDIA_ASSETS.pillarAdmisiones,
@@ -287,7 +564,7 @@ export const PILLAR_CARDS: PillarCard[] = [
     category: 'NOTICIAS Y EVENTOS',
     leadText: 'Entérate de Nuestras',
     featuredTitle: 'NOTICIAS',
-    description: 'Logros en robótica, olimpiadas científicas, ferias culturales y vida estudiantil.',
+    description: 'Reciclo Emprende 2026, deportes, robótica intercolegial y ferias académicas.',
     targetSectionId: 'noticias-eventos',
     actionType: 'scroll',
     media: MEDIA_ASSETS.pillarNoticias,
@@ -299,23 +576,23 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
     id: 'ch-1',
     title: 'Identidad y Tradición en Sucre',
     caption:
-      'Seis años construyendo una comunidad educativa orgullosa de sus raíces bolivianas y abierta al mundo.',
+      'Seis años construyendo una comunidad educativa referente en calidad académica y conciencia ambiental en Chuquisaca.',
     durationLabel: '00:00 – 00:45',
     media: MEDIA_ASSETS.videoPoster,
   },
   {
     id: 'ch-2',
-    title: 'Espacios para Aprender y Convivir',
+    title: 'Enfoque STEAM y Proyectos Reales',
     caption:
-      'Patios luminosos, aulas colaborativas y un ambiente seguro que promueve la curiosidad y el bienestar.',
+      'Aprendizaje Basado en Proyectos, desarrollo socioemocional e innovación tecnológica en aulas colaborativas.',
     durationLabel: '00:45 – 01:30',
-    media: MEDIA_ASSETS.heroCampus,
+    media: MEDIA_ASSETS.enfoqueSteam,
   },
   {
     id: 'ch-3',
-    title: 'Robótica, Ciencia e Inglés MCER',
+    title: 'Robótica, Computación e Inglés MCER',
     caption:
-      'Nuestros estudiantes destacan en competencias de robótica, ferias bilingües y olimpiadas científicas.',
+      'Nuestros estudiantes destacan en concursos intercolegiales de robótica, ferias de matemáticas y ferias bilingües.',
     durationLabel: '01:30 – 02:15',
     media: MEDIA_ASSETS.heroRobotics,
   },
@@ -331,6 +608,94 @@ export const VIDEO_CHAPTERS: VideoChapter[] = [
 
 export const NEWS_EVENTS: NewsEventItem[] = [
   {
+    id: 'reciclo-emprende-2026',
+    kind: 'EVENTO',
+    month: 'JUNIO',
+    day: '24',
+    year: '2026',
+    title: 'RECICLO EMPRENDE 2026',
+    excerpt:
+      'Innovación, conciencia ambiental y espíritu emprendedor se unieron en nuestra jornada institucional de proyectos sostenibles.',
+    fullStory: [
+      'Reciclo Emprende 2026 reafirmó el liderazgo del Colegio Fielding Bolivia en educación ambiental y formación de hábitos sostenibles dentro de la comunidad educativa de Sucre.',
+      'Docentes, familias y estudiantes impulsaron propuestas creativas de reutilización y emprendimiento escolar, demostrando cómo el cuidado del entorno se transforma en soluciones prácticas con impacto social.',
+      'La actividad forma parte de nuestro sello institucional de conciencia ambiental y Brigada Ecológica.',
+    ],
+    location: 'Colegio Fielding Bolivia • Arenales #330, Sucre',
+    highlights: [
+      'Proyectos estudiantiles de reciclaje y emprendimiento',
+      'Participación activa de la Brigada Ecológica y familias',
+      'Educación ambiental aplicada al currículo STEAM',
+    ],
+    media: MEDIA_ASSETS.newsReciclo,
+  },
+  {
+    id: 'mateo-pinaya-basketball',
+    kind: 'NOTICIA',
+    month: 'MARZO',
+    day: '05',
+    year: '2025',
+    title: 'MATEO PINAYA: UN EJEMPLO DE PASIÓN Y DISCIPLINA EN EL BASKETBALL',
+    excerpt:
+      'Reconocemos el esfuerzo, constancia y liderazgo deportivo de nuestro estudiante campeón, orgullo de toda la familia Fielding.',
+    fullStory: [
+      'Celebramos con gran orgullo la destacada trayectoria deportiva de Mateo Pinaya en el basketball, quien junto a su equipo alcanzó el podio y recibió el reconocimiento de la dirección, docentes y familias del Colegio Fielding Bolivia.',
+      'Su compromiso diario con el entrenamiento y el rendimiento escolar refleja nuestros valores institucionales de superación constante, competitividad sana y trabajo en equipo.',
+      'En Fielding promovemos activamente el deporte formativo como motor de disciplina, salud física y liderazgo juvenil.',
+    ],
+    location: 'Sucre, Chuquisaca',
+    highlights: [
+      'Reconocimiento institucional al mérito deportivo en Basketball',
+      'Ejemplo de equilibrio entre excelencia académica y disciplina deportiva',
+      'Acompañamiento cercano de familias y comunidad Fielding',
+    ],
+    media: MEDIA_ASSETS.newsMateoBasketball,
+  },
+  {
+    id: 'concurso-intercolegial-robotica',
+    kind: 'NOTICIA',
+    month: 'NOVIEMBRE',
+    day: '06',
+    year: '2024',
+    title: 'CONCURSO INTERCOLEGIAL DE ROBÓTICA',
+    excerpt:
+      'Nuestro Club de Robótica representó con excelencia al colegio demostrando diseño mecánico, programación y trabajo colaborativo.',
+    fullStory: [
+      'Los integrantes del Club de Robótica del Colegio Fielding Bolivia brillaron en el Concurso Intercolegial de Robótica, poniendo a prueba prototipos autónomos desarrollados en nuestras sesiones STEAM.',
+      'A través de retos cronometrados de electrónica, sensores y programación, los estudiantes aplicaron pensamiento crítico y resolución de problemas en un entorno de sana competencia intercolegial.',
+      'Esta participación consolidó la senda de logros tecnológicos que hoy se refleja en campeonatos distritales como SilverBot y MISTROWIC.',
+    ],
+    location: 'Campeonato Intercolegial • Sucre',
+    highlights: [
+      'Representación oficial del Club de Robótica Fielding',
+      'Programación, electrónica y trabajo en equipo STEAM',
+      'Preparación continua con mentoría docente especializada',
+    ],
+    media: MEDIA_ASSETS.newsMistrowic,
+  },
+  {
+    id: 'feria-matematicas-primaria',
+    kind: 'EVENTO',
+    month: 'NOVIEMBRE',
+    day: '05',
+    year: '2024',
+    title: 'FERIA DE MATEMÁTICAS NIVEL PRIMARIO',
+    excerpt:
+      'Estudiantes de Primaria compartieron juegos lógicos, retos geométricos y aplicaciones prácticas de las matemáticas.',
+    fullStory: [
+      'La Feria de Matemáticas del Nivel Primario transformó el patio del colegio en un laboratorio vivo de razonamiento lógico, cálculo mental y creatividad.',
+      'Mediante el Aprendizaje Basado en Proyectos, niñas y niños explicaron con seguridad sus maquetas y desafíos matemáticos a compañeros, padres de familia y jurados invitados.',
+      'Fortalecer el gusto por las matemáticas desde edades tempranas es uno de los pilares de nuestra propuesta académica.',
+    ],
+    location: 'Campus Primaria • Arenales #330, Sucre',
+    highlights: [
+      'Aprendizaje Basado en Proyectos en Nivel Primario',
+      'Desarrollo de pensamiento lógico-matemático y comunicación oral',
+      'Participación interactiva de estudiantes y familias',
+    ],
+    media: MEDIA_ASSETS.newsMatematicas,
+  },
+  {
     id: 'silverbot-v2',
     kind: 'NOTICIA',
     month: 'NOVIEMBRE',
@@ -341,14 +706,14 @@ export const NEWS_EVENTS: NewsEventItem[] = [
       'Nuestro estudiante obtuvo el primer puesto en las categorías Mini Zumo y Zumo 1k, destacando el talento STEM de Fielding.',
     fullStory: [
       'Con gran orgullo felicitamos a nuestra delegación de robótica educativa por conquistar el Primer Lugar en las categorías Mini Zumo y Zumo 1k dentro del prestigioso Torneo de Robótica SilverBot V2.0.',
-      'Este logro es el fruto de meses de diseño mecánico, calibración de sensores y programación autónoma desarrollados en los talleres de Ciencia, Tecnología y Producción del Colegio Fielding Bolivia.',
+      'Este logro es el fruto de meses de diseño mecánico, calibración de sensores y programación autónoma desarrollados en el Club de Robótica del Colegio Fielding Bolivia.',
       'Continuamos impulsando el pensamiento lógico, la ingeniería aplicada y el trabajo en equipo desde los primeros años de formación.',
     ],
     location: 'Sucre, Chuquisaca',
     highlights: [
       '1° Lugar — Categoría Mini Zumo',
       '1° Lugar — Categoría Zumo 1k',
-      'Taller de Robótica Educativa Fielding',
+      'Club de Robótica Educativa Fielding',
     ],
     media: MEDIA_ASSETS.newsSilverbot,
   },
@@ -364,7 +729,6 @@ export const NEWS_EVENTS: NewsEventItem[] = [
     fullStory: [
       'La delegación del Colegio Fielding Bolivia brilló en la edición 2026 de las Olimpiadas Científicas FICAM, logrando múltiples reconocimientos en Matemáticas, Física y Pensamiento Científico.',
       'Acompañados por el plantel docente titular y sus familias, nuestros estudiantes demostraron solvencia analítica, disciplina de estudio y entusiasmo por la investigación.',
-      'Cada logro fortalece nuestro compromiso con una educación rigurosa, humana y orientada a los desafíos universitarios del futuro.',
     ],
     location: 'Auditorio Académico • Sucre',
     highlights: [
@@ -384,9 +748,8 @@ export const NEWS_EVENTS: NewsEventItem[] = [
     excerpt:
       'Estudiantes de secundaria presentaron culturas y gastronomía internacional íntegramente en idioma inglés.',
     fullStory: [
-      'El Departamento de Inglés del Colegio Fielding Bolivia celebró con gran éxito la Feria Gastronómica y Cultural (Gastronomy and Cultural Fair) en un emblemático patio colonial de Sucre.',
-      'Los cursos de nivel Secundaria investigaron, prepararon y expusieron tradiciones, historia y platillos típicos de distintos países comunicándose fluidamente en inglés ante jurados, familias e invitados especiales.',
-      'Esta experiencia consolida nuestro enfoque comunicativo del programa transversal de inglés por niveles MCER (A1 a C1).',
+      'El Departamento y Club de Inglés del Colegio Fielding Bolivia celebró con gran éxito la Feria Gastronómica y Cultural (Gastronomy and Cultural Fair) en un emblemático patio colonial de Sucre.',
+      'Los cursos de nivel Secundaria expusieron tradiciones y platillos internacionales comunicándose fluidamente en inglés ante jurados y familias, consolidando nuestro programa transversal MCER (A1 a C1).',
     ],
     location: 'Patio Cultural • Sucre',
     highlights: [
@@ -406,8 +769,8 @@ export const NEWS_EVENTS: NewsEventItem[] = [
     excerpt:
       'Excelencia deportiva y juego limpio: nuestra representante alcanzó lo más alto del podio en tenis de mesa.',
     fullStory: [
-      'El deporte escolar es un pilar esencial de nuestra formación integral. En los Juegos Intercolegiales de Tenis de Mesa disputados en Sucre, el Colegio Fielding Bolivia obtuvo la Medalla de Oro en una final llena de concentración y deportividad.',
-      'Felicitamos a nuestra atleta, a su familia y al área de Educación Física y Deportes por cultivar hábitos saludables, perseverancia y espíritu de equipo.',
+      'En los Juegos Intercolegiales de Tenis de Mesa disputados en Sucre, el Colegio Fielding Bolivia obtuvo la Medalla de Oro en una final llena de concentración y deportividad.',
+      'Felicitamos a nuestra atleta, a su familia y al área de Deportes y Cultura por cultivar hábitos saludables y espíritu de equipo.',
     ],
     location: 'Coliseo Deportivo • Sucre',
     highlights: [
@@ -416,48 +779,6 @@ export const NEWS_EVENTS: NewsEventItem[] = [
       'Programa de Deportes y Vida Saludable',
     ],
     media: MEDIA_ASSETS.newsPingPong,
-  },
-  {
-    id: 'mini-chef-fielding',
-    kind: 'EVENTO',
-    month: 'SEPTIEMBRE',
-    day: '25',
-    year: '2026',
-    title: 'FESTIVAL MINI CHEF FIELDING — NIVEL PRIMARIA',
-    excerpt:
-      'Creatividad, alimentación saludable y trabajo colaborativo protagonizaron la jornada más divertida de Primaria.',
-    fullStory: [
-      'Con delantales verdes institucionales y gorros de chef, las niñas y niños de Nivel Primaria vivieron el tradicional Festival Mini Chef Fielding 2026.',
-      'A través de recetas nutritivas y dinámicas lúdicas guiadas por sus maestras, los estudiantes fortalecieron motricidad, vocabulario, autonomía y compañerismo en un ambiente lleno de alegría.',
-    ],
-    location: 'Campus Primaria • Colegio Fielding Bolivia',
-    highlights: [
-      'Aprendizaje vivencial en Nivel Primaria',
-      'Educación en hábitos de alimentación saludable',
-      'Participación activa de cursos iniciales',
-    ],
-    media: MEDIA_ASSETS.newsMiniChef,
-  },
-  {
-    id: 'torneo-robotica-mistrowic',
-    kind: 'NOTICIA',
-    month: 'SEPTIEMBRE',
-    day: '11',
-    year: '2026',
-    title: 'PRIMER TORNEO DISTRITAL DE ROBÓTICA MISTROWIC 2026',
-    excerpt:
-      'Nuestra delegación escolar destacó por su ingenio técnico y trabajo colaborativo en el campeonato distrital.',
-    fullStory: [
-      'El equipo de robótica del Colegio Fielding Bolivia representó con orgullo a la institución en el Primer Torneo de Robótica MISTROWIC 2026, compartiendo escenario con destacados talentos estudiantiles de la región.',
-      'Los participantes pusieron a prueba sus habilidades en electrónica, armado estructural y resolución creativa de retos cronometrados.',
-    ],
-    location: 'Campeonato Distrital • Sucre',
-    highlights: [
-      'Delegación oficial de Robótica Fielding',
-      'Innovación en electrónica y programación',
-      'Acompañamiento docente especializado',
-    ],
-    media: MEDIA_ASSETS.newsMistrowic,
   },
 ];
 
@@ -469,10 +790,10 @@ export const DOWNLOADABLE_GUIDE: DownloadableGuide = {
   titleEnd: 'para tus hijos',
   lead: 'Aspectos clave que toda familia debe considerar al proyectar su futuro educativo:',
   bulletPoints: [
-    'Necesidades académicas y formación bilingüe por niveles MCER',
-    'Valores familiares, convivencia segura y acompañamiento cercano',
+    'Enfoque STEAM, Aprendizaje Basado en Proyectos e inglés por niveles MCER',
+    'Valores institucionales, conciencia ambiental y habilidades socioemocionales',
     'Seguimiento escolar transparente en tiempo real con Fielding App',
-    'Recorrer el campus e involucrar al estudiante en la decisión',
+    'Requisitos claros de Admisión 2027 y visita guiada en Arenales #330, Sucre',
   ],
   ctaLabel: 'DESCARGAR PDF',
   fileUrl: './docs/guia-familias-colegio-fielding-2027.pdf',
@@ -492,42 +813,28 @@ export const NAV_SECTIONS: NavSection[] = [
       {
         id: 'resumen',
         label: 'Resumen Institucional',
-        description: 'Nuestra visión educativa en Sucre, Bolivia.',
+        description: 'Nuestra comunidad de formación, aprendizaje y vida en Sucre.',
         href: '#sobre-nosotros',
         action: 'scroll',
       },
       {
-        id: 'bienvenida',
-        label: 'Bienvenida de Dirección',
-        description: 'Mensaje de Dirección General hacia la Gestión 2027.',
-        href: '#sobre-nosotros',
-        action: 'scroll',
-      },
-      {
-        id: 'por-que-elegirnos',
-        label: 'Por qué elegir Fielding',
-        description: 'Excelencia académica, calidez humana e innovación.',
-        href: '#guia-gratuita',
+        id: 'mision-vision-valores',
+        label: 'Misión, Visión y Valores',
+        description: 'Conciencia ambiental, excelencia, superación y compromiso social.',
+        href: '#enfoque-educativo',
         action: 'scroll',
       },
       {
         id: 'historia',
         label: 'Nuestra Historia (6 Años)',
-        description: 'Seis años formando líderes íntegros en Chuquisaca.',
+        description: 'Video institucional y trayectoria educativa en Chuquisaca.',
         href: '#video-institucional',
-        action: 'scroll',
-      },
-      {
-        id: 'valores',
-        label: 'Nuestros Valores y Comunidad',
-        description: 'Formación en dimensiones Ser, Saber, Hacer y Decidir.',
-        href: '#sobre-nosotros',
         action: 'scroll',
       },
       {
         id: 'normativa',
         label: 'Gestión y Transparencia SIGED',
-        description: 'Alineamiento curricular oficial del SEP Bolivia.',
+        description: 'Alineamiento curricular oficial del SEP Bolivia en Fielding App.',
         href: '#portal',
         action: 'portal',
       },
@@ -539,31 +846,24 @@ export const NAV_SECTIONS: NavSection[] = [
     subHeading: 'PROPUESTA ACADÉMICA',
     items: [
       {
-        id: 'primaria',
-        label: 'Nivel Primaria (1° a 6°)',
-        description: 'Educación Primaria Comunitaria Vocacional.',
+        id: 'enfoque-steam',
+        label: 'Enfoque Educativo STEAM',
+        description: 'Aprendizaje Basado en Proyectos, habilidades socioemocionales y tecnología.',
+        href: '#enfoque-educativo',
+        action: 'scroll',
+      },
+      {
+        id: 'niveles',
+        label: 'Niveles Inicial, Primario y Secundario',
+        description: 'Formación integral continua con estándares de excelencia.',
         href: '#sobre-nosotros',
         action: 'scroll',
       },
       {
-        id: 'secundaria',
-        label: 'Nivel Secundaria (1° a 6°)',
-        description: 'Preparación integral científica, humanística y preuniversitaria.',
-        href: '#sobre-nosotros',
-        action: 'scroll',
-      },
-      {
-        id: 'ingles-mcer',
-        label: 'Programa de Inglés MCER (A1 – C1)',
-        description: 'Niveles transversales comunicativos y ferias culturales.',
-        href: '#noticias-eventos',
-        action: 'scroll',
-      },
-      {
-        id: 'robotica',
-        label: 'Robótica y Olimpiadas Científicas',
-        description: 'Clubes de ciencia, electrónica y competencias SilverBot / FICAM.',
-        href: '#noticias-eventos',
+        id: 'clubes-nav',
+        label: 'Clubes y Actividades Extracurriculares',
+        description: 'Club de Computación, Club de Inglés, Robótica, Brigada Ecológica y Deportes.',
+        href: '#enfoque-educativo',
         action: 'scroll',
       },
       {
@@ -578,19 +878,26 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     id: 'admisiones',
     label: 'Admisiones',
-    subHeading: 'ADMISIONES',
+    subHeading: 'ADMISIONES 2027',
     items: [
       {
-        id: 'proceso-admision',
-        label: 'Proceso de Inscripción 2027',
-        description: 'Requisitos, etapas y calendario de postulación.',
-        href: '#admisiones',
+        id: 'preinscripcion-nav',
+        label: 'Formulario de Preinscripción 2027',
+        description: 'Registra a tu hijo(a) en línea en minutos.',
+        href: '#preinscripcion-2027',
+        action: 'scroll',
+      },
+      {
+        id: 'requisitos-nav',
+        label: 'Requisitos de Admisión 2027',
+        description: 'Pasos y documentos para Alumno Nuevo, Traslado y Regular.',
+        href: '#requisitos-2027',
         action: 'scroll',
       },
       {
         id: 'agendar-visita',
-        label: 'Visitas Guiadas al Campus',
-        description: 'Reserva un recorrido presencial en Sucre con tu familia.',
+        label: 'Agendar Visita al Campus',
+        description: 'Recorre nuestras instalaciones en Arenales #330, Sucre.',
         href: '#visita',
         action: 'tour',
       },
@@ -600,13 +907,6 @@ export const NAV_SECTIONS: NavSection[] = [
         description: 'Descarga nuestra guía práctica de elección escolar.',
         href: '#guia-gratuita',
         action: 'scroll',
-      },
-      {
-        id: 'aranceles',
-        label: 'Información Administrativa y Becas',
-        description: 'Consultas con Secretaría y Dirección Administrativa.',
-        href: '#visita',
-        action: 'tour',
       },
     ],
   },
@@ -624,8 +924,8 @@ export const NAV_SECTIONS: NavSection[] = [
       },
       {
         id: 'estudiantes',
-        label: 'Vida Estudiantil y Deportes',
-        description: 'Clubes, intercolegiales, teatro y convivencias.',
+        label: 'Vida Estudiantil, Clubes y Deportes',
+        description: 'Reciclo Emprende, basketball, robótica, ping pong y teatro.',
         href: '#noticias-eventos',
         action: 'scroll',
       },
@@ -653,7 +953,7 @@ export const NAV_SECTIONS: NavSection[] = [
       {
         id: 'ultimas-noticias',
         label: 'Noticias Destacadas',
-        description: 'Logros en robótica, olimpiadas y deportes escolares.',
+        description: 'Reciclo Emprende 2026, Mateo Pinaya, Robótica y Feria de Matemáticas.',
         href: '#noticias-eventos',
         action: 'scroll',
       },
@@ -677,9 +977,10 @@ export const NAV_SECTIONS: NavSection[] = [
 
 export const QUICK_LINKS: QuickLinkItem[] = [
   {
-    id: 'ql-calendario',
-    label: 'Calendario Gestión 2027',
-    href: '#admisiones',
+    id: 'ql-preinscripcion',
+    label: 'Preinscripción Gestión 2027',
+    badge: 'ABIERTA',
+    href: '#preinscripcion-2027',
     action: 'scroll',
   },
   {
@@ -688,6 +989,12 @@ export const QUICK_LINKS: QuickLinkItem[] = [
     badge: 'EN VIVO',
     href: '#portal',
     action: 'portal',
+  },
+  {
+    id: 'ql-requisitos',
+    label: 'Requisitos de Admisión 2027',
+    href: '#requisitos-2027',
+    action: 'scroll',
   },
   {
     id: 'ql-noticias',
@@ -702,14 +1009,8 @@ export const QUICK_LINKS: QuickLinkItem[] = [
     action: 'scroll',
   },
   {
-    id: 'ql-visita',
-    label: 'Agendar Visita al Campus',
-    href: '#visita',
-    action: 'tour',
-  },
-  {
     id: 'ql-contacto',
-    label: 'Contacto Institucional',
+    label: 'Contacto (Arenales #330)',
     href: '#contacto',
     action: 'scroll',
   },

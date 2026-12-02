@@ -117,7 +117,7 @@ export const NewsEventsCarousel: React.FC<NewsEventsCarouselProps> = ({
                             <img
                               src={item.media.src}
                               alt={item.media.alt}
-                              loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover object-center transition-transform duration-500 ease-editorial group-hover:scale-[1.035]"
                             />
                             <span

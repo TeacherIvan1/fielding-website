@@ -65,10 +65,20 @@ export const SearchModal: React.FC<SearchModalProps> = ({
     () => [
       {
         id: 'sec-about',
-        title: 'Sobre Nosotros — Comunidad de Formación, Aprendizaje y Vida',
+        title: 'Sobre Nosotros — Enfoque STEAM, Valores y Clubes',
         category: 'Institucional',
-        snippet: 'Primaria, Secundaria, Inglés MCER A1–C1 y robótica educativa en Sucre.',
-        targetId: '#sobre-nosotros',
+        snippet:
+          'Aprendizaje Basado en Proyectos, conciencia ambiental, Club de Computación, Club de Inglés y Robótica.',
+        targetId: '#enfoque-educativo',
+        action: 'scroll',
+      },
+      {
+        id: 'sec-preinscripcion',
+        title: 'Formulario de Preinscripción y Requisitos de Admisión 2027',
+        category: 'Admisiones 2027',
+        snippet:
+          'Preinscripción en línea y requisitos para Alumno Nuevo (4 pasos), Alumno Traslado y Alumno Regular.',
+        targetId: '#requisitos-2027',
         action: 'scroll',
       },
       {
@@ -80,10 +90,10 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         action: 'scroll',
       },
       {
-        id: 'sec-admissions',
-        title: 'Proceso de Admisión y Visitas al Campus — Gestión 2027',
-        category: 'Admisiones',
-        snippet: 'Etapas de postulación, diagnóstico de inglés MCER y agenda de visita guiada.',
+        id: 'sec-admissions-tour',
+        title: 'Agendar Visita al Campus — Arenales #330, Sucre',
+        category: 'Visitas',
+        snippet: 'Recorre nuestras instalaciones • Tel. 72893007 • colegiofielding@gmail.com.',
         action: 'tour',
       },
       {
@@ -334,8 +344,9 @@ export const TourAdmissionsModal: React.FC<TourAdmissionsModalProps> = ({ open, 
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4" noValidate>
                   <p className="text-sm text-[#334155] leading-relaxed">
-                    Recorre nuestras instalaciones en Sucre, conversa con Dirección General y conoce
-                    nuestro modelo académico bilingüe y Fielding App.
+                    Recorre nuestras instalaciones en <strong>{INSTITUTION_INFO.address}</strong>{' '}
+                    ({INSTITUTION_INFO.hours} • Tel. {INSTITUTION_INFO.phone}), conversa con
+                    Dirección General y conoce nuestro modelo académico STEAM y Fielding App.
                   </p>
 
                   {error && (
@@ -549,7 +560,7 @@ export const FieldingAppPortalModal: React.FC<FieldingAppPortalModalProps> = ({
                       key={role.id}
                       href={href}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="group flex items-center justify-between gap-4 bg-white hover:bg-[#1b4e23] border border-[#C8CDD2]/75 hover:border-[#1b4e23] p-4 transition-all duration-200"
                     >
                       <div className="flex items-center gap-4 min-w-0">
@@ -589,7 +600,7 @@ export const FieldingAppPortalModal: React.FC<FieldingAppPortalModalProps> = ({
                 <a
                   href={FIELDING_APP_URL}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="bg-[#d6a427] hover:bg-[#c0901b] text-[#112e16] font-heading text-xs font-bold uppercase tracking-[0.14em] px-6 py-3 inline-flex items-center gap-2 transition-colors"
                 >
                   <span>IR A FIELDING APP</span>
