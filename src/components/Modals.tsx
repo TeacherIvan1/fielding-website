@@ -9,6 +9,7 @@ import {
   ExternalLink,
   GraduationCap,
   MapPin,
+  MessageCircle,
   Search,
   ShieldCheck,
   Users,
@@ -19,6 +20,7 @@ import {
   FIELDING_APP_URL,
   INSTITUTION_INFO,
   NEWS_EVENTS,
+  WHATSAPP_CONTACT_URL,
 } from '../data/fieldingData';
 import type { NewsEventItem, NewsEventKind, SearchableEntry } from '../types/portal';
 import { FieldingLogo } from './FieldingLogo';
@@ -45,7 +47,6 @@ function useEscapeClose(open: boolean, onClose: () => void) {
 interface SearchModalProps {
   open: boolean;
   onClose: () => void;
-  onOpenTour: () => void;
   onOpenPortal: () => void;
   onSelectArticle: (item: NewsEventItem) => void;
 }
@@ -53,7 +54,6 @@ interface SearchModalProps {
 export const SearchModal: React.FC<SearchModalProps> = ({
   open,
   onClose,
-  onOpenTour,
   onOpenPortal,
   onSelectArticle,
 }) => {
@@ -64,37 +64,47 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   const catalog: SearchableEntry[] = useMemo(
     () => [
       {
+        id: 'sec-niveles',
+        title: 'Niveles Educativos: Inicial (1ra y 2da Sección), Primaria y Secundaria',
+        category: 'Oferta 2027',
+        snippet:
+          'Estimulación temprana en 1ra Sección, aprestamiento en 2da Sección, Primaria STEAM y Secundaria bilingüe MCER A1–C1.',
+        targetId: '#niveles-educativos',
+        action: 'scroll',
+      },
+      {
+        id: 'sec-formulario',
+        title: 'Formulario Gestión 2027 — Continuidad y Preinscripción vía WhatsApp',
+        category: 'Admisiones 2027',
+        snippet:
+          'Confirmación de Continuidad para estudiantes regulares y Preinscripción para alumnos nuevos o traslado (+591 72893007).',
+        targetId: '#formulario-gestion-2027',
+        action: 'scroll',
+      },
+      {
+        id: 'sec-vida',
+        title: 'Vida Institucional · Galería Fotográfica Real 2026',
+        category: 'Galería 2026',
+        snippet:
+          'Carrusel interactivo con fotografías reales de VI Aniversario, Robótica, FICAM, Arte y salidas ecológicas.',
+        targetId: '#vida-institucional',
+        action: 'scroll',
+      },
+      {
         id: 'sec-about',
         title: 'Sobre Nosotros — Enfoque STEAM, Valores y Clubes',
         category: 'Institucional',
         snippet:
-          'Aprendizaje Basado en Proyectos, conciencia ambiental, Club de Computación, Club de Inglés y Robótica.',
+          'Aprendizaje Basado en Proyectos, Brigada Ecológica, Club de Computación, Club de Inglés MCER y Robótica.',
         targetId: '#enfoque-educativo',
         action: 'scroll',
       },
       {
-        id: 'sec-preinscripcion',
-        title: 'Formulario de Preinscripción y Requisitos de Admisión 2027',
-        category: 'Admisiones 2027',
-        snippet:
-          'Preinscripción en línea y requisitos para Alumno Nuevo (4 pasos), Alumno Traslado y Alumno Regular.',
-        targetId: '#requisitos-2027',
-        action: 'scroll',
-      },
-      {
-        id: 'sec-video',
-        title: 'Video Institucional — 6 Años del Colegio Fielding Bolivia',
-        category: 'Multimedia',
-        snippet: 'Recorrido audiovisual por nuestra comunidad educativa y espacios en Sucre.',
-        targetId: '#video-institucional',
-        action: 'scroll',
-      },
-      {
-        id: 'sec-admissions-tour',
-        title: 'Agendar Visita al Campus — Arenales #330, Sucre',
-        category: 'Visitas',
-        snippet: 'Recorre nuestras instalaciones • Tel. 72893007 • colegiofielding@gmail.com.',
-        action: 'tour',
+        id: 'sec-whatsapp',
+        title: 'Contáctanos por WhatsApp — Calle Arenales #210, Sucre',
+        category: 'Contacto Directo',
+        snippet: `Atención administrativa directa al ${INSTITUTION_INFO.phone} • ${INSTITUTION_INFO.email}.`,
+        action: 'whatsapp',
       },
       {
         id: 'sec-portal',
@@ -114,7 +124,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
       ...NEWS_EVENTS.map<SearchableEntry>((n) => ({
         id: `news-${n.id}`,
         title: n.title,
-        category: n.kind === 'NOTICIA' ? 'Noticia' : 'Evento',
+        category: n.kind === 'NOTICIA' ? 'Noticia 2026' : 'Evento 2026',
         snippet: n.excerpt,
         action: 'article',
         articleId: n.id,
@@ -136,8 +146,8 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
   const handleSelect = (entry: SearchableEntry) => {
     onClose();
-    if (entry.action === 'tour') {
-      onOpenTour();
+    if (entry.action === 'whatsapp') {
+      window.open(WHATSAPP_CONTACT_URL, '_blank', 'noopener,noreferrer');
       return;
     }
     if (entry.action === 'portal') {
@@ -190,7 +200,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Buscar admisiones, robótica, inglés MCER, Fielding App, noticias..."
+                placeholder="Buscar inicial, 2027, robótica, FICAM, inglés MCER, Fielding App..."
                 className="flex-1 bg-transparent text-sm sm:text-base text-[#0f172a] placeholder:text-[#334155]/60 focus:outline-none"
               />
               <button
@@ -207,7 +217,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
               {results.length === 0 ? (
                 <div className="p-8 text-center text-sm text-[#334155]">
                   No encontramos resultados para <strong>“{query}”</strong>. Prueba con{' '}
-                  <em>admisiones</em>, <em>robótica</em>, <em>inglés</em> o <em>Fielding App</em>.
+                  <em>inicial</em>, <em>2027</em>, <em>robótica</em> o <em>FICAM</em>.
                 </div>
               ) : (
                 results.map((item) => (
@@ -239,245 +249,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 };
 
 /* ============================================================================
- * 2. TOUR & ADMISSIONS MODAL
- * ========================================================================== */
-interface TourAdmissionsModalProps {
-  open: boolean;
-  onClose: () => void;
-}
-
-export const TourAdmissionsModal: React.FC<TourAdmissionsModalProps> = ({ open, onClose }) => {
-  const [familyName, setFamilyName] = useState('');
-  const [email, setEmail] = useState('');
-  const [level, setLevel] = useState('Primaria (1° a 6°)');
-  const [visitDate, setVisitDate] = useState('Mañana • 09:30');
-  const [notes, setNotes] = useState('');
-  const [error, setError] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
-
-  useEscapeClose(open, onClose);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!familyName.trim() || !email.trim()) {
-      setError('Por favor completa el nombre de contacto y tu correo electrónico.');
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError('Ingresa un correo electrónico válido.');
-      return;
-    }
-    setError('');
-    setSubmitted(true);
-  };
-
-  const resetAndClose = () => {
-    setSubmitted(false);
-    setError('');
-    onClose();
-  };
-
-  return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Agendar visita al Colegio Fielding Bolivia"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[70] bg-[#0f172a]/65 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={resetAndClose}
-        >
-          <motion.div
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl bg-white shadow-2xl border border-[#C8CDD2] overflow-hidden max-h-[92vh] overflow-y-auto"
-          >
-            {/* Header Bar */}
-            <div className="bg-[#1b4e23] text-white px-6 sm:px-8 py-6 flex items-center justify-between gap-4 border-b-4 border-[#d6a427]">
-              <div>
-                <p className="font-heading text-[10px] font-bold uppercase tracking-[0.22em] text-[#d6a427]">
-                  ADMISIONES {INSTITUTION_INFO.academicYear}
-                </p>
-                <h2 className="mt-1 font-heading text-xl sm:text-2xl font-bold">
-                  Agendar Visita al Campus
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={resetAndClose}
-                aria-label="Cerrar formulario de visita"
-                className="w-10 h-10 inline-flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="p-6 sm:p-8">
-              {submitted ? (
-                <div className="py-6 text-center space-y-4">
-                  <div className="w-14 h-14 rounded-full bg-[#9ac29d]/30 text-[#1b4e23] inline-flex items-center justify-center mx-auto">
-                    <CheckCircle2 className="w-7 h-7 text-[#266b31]" />
-                  </div>
-                  <h3 className="font-heading text-xl font-bold text-[#1b4e23]">
-                    ¡Solicitud Registrada con Éxito!
-                  </h3>
-                  <p className="text-sm text-[#334155] leading-relaxed max-w-md mx-auto">
-                    Gracias, <strong>{familyName}</strong>. Secretaría de Admisiones se comunicará
-                    contigo a <strong>{email}</strong> para confirmar tu recorrido presencial en{' '}
-                    {INSTITUTION_INFO.city} ({level} — horario {visitDate}).
-                  </p>
-                  <button
-                    type="button"
-                    onClick={resetAndClose}
-                    className="mt-4 bg-[#1b4e23] hover:bg-[#266b31] text-white font-heading text-xs font-bold uppercase tracking-[0.16em] px-8 py-3.5 transition-colors"
-                  >
-                    VOLVER AL PORTAL
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-                  <p className="text-sm text-[#334155] leading-relaxed">
-                    Recorre nuestras instalaciones en <strong>{INSTITUTION_INFO.address}</strong>{' '}
-                    ({INSTITUTION_INFO.hours} • Tel. {INSTITUTION_INFO.phone}), conversa con
-                    Dirección General y conoce nuestro modelo académico STEAM y Fielding App.
-                  </p>
-
-                  {error && (
-                    <div
-                      role="alert"
-                      className="p-3 bg-red-50 border border-red-200 text-xs font-semibold text-red-700"
-                    >
-                      {error}
-                    </div>
-                  )}
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label
-                        htmlFor="tour-family"
-                        className="block font-heading text-[11px] font-bold uppercase tracking-wider text-[#0f172a] mb-1.5"
-                      >
-                        Padre / Madre o Tutor *
-                      </label>
-                      <input
-                        id="tour-family"
-                        type="text"
-                        value={familyName}
-                        onChange={(e) => setFamilyName(e.target.value)}
-                        placeholder="Ej. Familia Rojas Méndez"
-                        className="w-full h-11 px-3.5 bg-[#FAFAF0] border border-[#C8CDD2] text-sm text-[#0f172a] focus:border-[#266b31] focus:bg-white transition-colors"
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="tour-email"
-                        className="block font-heading text-[11px] font-bold uppercase tracking-wider text-[#0f172a] mb-1.5"
-                      >
-                        Correo Electrónico *
-                      </label>
-                      <input
-                        id="tour-email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="familia@correo.com"
-                        className="w-full h-11 px-3.5 bg-[#FAFAF0] border border-[#C8CDD2] text-sm text-[#0f172a] focus:border-[#266b31] focus:bg-white transition-colors"
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label
-                        htmlFor="tour-level"
-                        className="block font-heading text-[11px] font-bold uppercase tracking-wider text-[#0f172a] mb-1.5"
-                      >
-                        Nivel de Interés
-                      </label>
-                      <select
-                        id="tour-level"
-                        value={level}
-                        onChange={(e) => setLevel(e.target.value)}
-                        className="w-full h-11 px-3.5 bg-[#FAFAF0] border border-[#C8CDD2] text-sm text-[#0f172a] focus:border-[#266b31] focus:bg-white transition-colors"
-                      >
-                        <option>Primaria (1° a 6°)</option>
-                        <option>Secundaria (1° a 6°)</option>
-                        <option>Primaria y Secundaria (Hermanos)</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="tour-slot"
-                        className="block font-heading text-[11px] font-bold uppercase tracking-wider text-[#0f172a] mb-1.5"
-                      >
-                        Horario Preferido
-                      </label>
-                      <select
-                        id="tour-slot"
-                        value={visitDate}
-                        onChange={(e) => setVisitDate(e.target.value)}
-                        className="w-full h-11 px-3.5 bg-[#FAFAF0] border border-[#C8CDD2] text-sm text-[#0f172a] focus:border-[#266b31] focus:bg-white transition-colors"
-                      >
-                        <option>Mañana • 09:30</option>
-                        <option>Media Mañana • 11:00</option>
-                        <option>Tarde • 15:00</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="tour-notes"
-                      className="block font-heading text-[11px] font-bold uppercase tracking-wider text-[#0f172a] mb-1.5"
-                    >
-                      Consulta Adicional (Opcional)
-                    </label>
-                    <textarea
-                      id="tour-notes"
-                      rows={3}
-                      value={notes}
-                      onChange={(e) => setNotes(e.target.value)}
-                      placeholder="Curso al que postula el estudiante, consultas sobre inglés MCER o becas..."
-                      className="w-full p-3.5 bg-[#FAFAF0] border border-[#C8CDD2] text-sm text-[#0f172a] focus:border-[#266b31] focus:bg-white transition-colors resize-none"
-                    />
-                  </div>
-
-                  <div className="pt-2 flex flex-col sm:flex-row gap-3">
-                    <button
-                      type="submit"
-                      className="flex-1 bg-[#d6a427] hover:bg-[#c0901b] text-[#112e16] font-heading text-xs font-bold uppercase tracking-[0.16em] py-4 px-6 transition-colors"
-                    >
-                      SOLICITAR VISITA AL CAMPUS
-                    </button>
-                    <button
-                      type="button"
-                      onClick={resetAndClose}
-                      className="bg-[#FAFAF0] hover:bg-slate-100 text-[#334155] border border-[#C8CDD2] font-heading text-xs font-bold uppercase tracking-[0.14em] py-4 px-6 transition-colors"
-                    >
-                      CANCELAR
-                    </button>
-                  </div>
-                </form>
-              )}
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-};
-
-/* ============================================================================
- * 3. FIELDING APP PORTAL GATEWAY MODAL
+ * 2. FIELDING APP PORTAL GATEWAY MODAL
  * ========================================================================== */
 interface FieldingAppPortalModalProps {
   open: boolean;
@@ -616,18 +388,16 @@ export const FieldingAppPortalModal: React.FC<FieldingAppPortalModalProps> = ({
 };
 
 /* ============================================================================
- * 4. ARTICLE DETAIL MODAL
+ * 3. ARTICLE DETAIL MODAL
  * ========================================================================== */
 interface ArticleDetailModalProps {
   article: NewsEventItem | null;
   onClose: () => void;
-  onOpenTour: () => void;
 }
 
 export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
   article,
   onClose,
-  onOpenTour,
 }) => {
   const prefersReducedMotion = useReducedMotion();
   useEscapeClose(Boolean(article), onClose);
@@ -657,6 +427,7 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
               <img
                 src={article.media.src}
                 alt={article.media.alt}
+                style={{ objectPosition: article.media.objectPosition ?? 'center 25%' }}
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/30" />
@@ -716,16 +487,15 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
               </div>
 
               <div className="mt-8 pt-5 border-t border-[#C8CDD2]/60 flex flex-wrap items-center justify-between gap-4">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onOpenTour();
-                  }}
-                  className="bg-[#d6a427] hover:bg-[#c0901b] text-[#112e16] font-heading text-xs font-bold uppercase tracking-[0.14em] px-7 py-3.5 transition-colors"
+                <a
+                  href={WHATSAPP_CONTACT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-[#d6a427] hover:bg-[#c0901b] text-[#112e16] font-heading text-xs font-bold uppercase tracking-[0.14em] px-7 py-3.5 inline-flex items-center gap-2 transition-colors"
                 >
-                  CONOCER EL COLEGIO
-                </button>
+                  <MessageCircle className="w-4 h-4" />
+                  <span>CONTÁCTANOS</span>
+                </a>
                 <button
                   type="button"
                   onClick={onClose}
@@ -743,7 +513,7 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
 };
 
 /* ============================================================================
- * 5. FULL NEWS & EVENTS ARCHIVE MODAL
+ * 4. FULL NEWS & EVENTS ARCHIVE MODAL
  * ========================================================================== */
 interface NewsArchiveModalProps {
   open: boolean;
@@ -769,7 +539,7 @@ export const NewsArchiveModal: React.FC<NewsArchiveModalProps> = ({
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label="Archivo completo de noticias y eventos"
+          aria-label="Archivo completo de noticias y eventos 2026"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -787,10 +557,10 @@ export const NewsArchiveModal: React.FC<NewsArchiveModalProps> = ({
             <div className="bg-[#1b4e23] text-white px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4 border-b-4 border-[#d6a427]">
               <div>
                 <p className="font-heading text-[10px] font-bold uppercase tracking-[0.22em] text-[#d6a427]">
-                  COMUNIDAD FIELDING BOLIVIA
+                  COMUNIDAD FIELDING BOLIVIA • GESTIÓN 2026
                 </p>
                 <h2 className="mt-1 font-heading text-xl sm:text-2xl font-bold">
-                  Noticias y Eventos Destacados
+                  Noticias y Eventos Destacados 2026
                 </h2>
               </div>
 
@@ -835,6 +605,7 @@ export const NewsArchiveModal: React.FC<NewsArchiveModalProps> = ({
                     <img
                       src={item.media.src}
                       alt={item.media.alt}
+                      style={{ objectPosition: item.media.objectPosition ?? 'center 25%' }}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-editorial"
                     />
                     <span

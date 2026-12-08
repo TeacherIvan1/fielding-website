@@ -100,7 +100,6 @@ export const DownloadGuideSection: React.FC = () => {
                   <img
                     src={DOWNLOADABLE_GUIDE.coverMedia.src}
                     alt={DOWNLOADABLE_GUIDE.coverMedia.alt}
-                    loading="lazy"
                     className="w-full h-full object-cover object-top"
                   />
                   {/* Center book-spine inner shadow */}

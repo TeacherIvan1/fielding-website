@@ -13,17 +13,16 @@ import {
   FieldingAppPortalModal,
   NewsArchiveModal,
   SearchModal,
-  TourAdmissionsModal,
 } from './components/Modals';
 import { NewsEventsCarousel } from './components/NewsEventsCarousel';
 import { SplashScreen } from './components/SplashScreen';
+import { WHATSAPP_CONTACT_URL } from './data/fieldingData';
 import type { HeroSlide, NewsEventItem, PillarCard } from './types/portal';
 
 export function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [tourOpen, setTourOpen] = useState(false);
   const [portalOpen, setPortalOpen] = useState(false);
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [selectedArticle, setSelectedArticle] = useState<NewsEventItem | null>(null);
@@ -37,16 +36,16 @@ export function App() {
 
   const handleSlideAction = useCallback(
     (action: HeroSlide['ctaAction']) => {
-      if (action === 'tour') {
-        setTourOpen(true);
+      if (action === 'whatsapp') {
+        window.open(WHATSAPP_CONTACT_URL, '_blank', 'noopener,noreferrer');
         return;
       }
       if (action === 'about') {
         scrollToSection('sobre-nosotros');
         return;
       }
-      if (action === 'campus') {
-        scrollToSection('video-institucional');
+      if (action === 'life') {
+        scrollToSection('vida-institucional');
         return;
       }
       if (action === 'news') {
@@ -54,7 +53,7 @@ export function App() {
         return;
       }
       if (action === 'admissions') {
-        scrollToSection('admisiones');
+        scrollToSection('formulario-gestion-2027');
       }
     },
     [scrollToSection]
@@ -62,8 +61,8 @@ export function App() {
 
   const handlePillarSelect = useCallback(
     (card: PillarCard) => {
-      if (card.actionType === 'tour') {
-        setTourOpen(true);
+      if (card.actionType === 'whatsapp') {
+        window.open(WHATSAPP_CONTACT_URL, '_blank', 'noopener,noreferrer');
         return;
       }
       if (card.actionType === 'portal') {
@@ -100,17 +99,12 @@ export function App() {
           setMenuOpen(false);
           setPortalOpen(true);
         }}
-        onOpenTour={() => {
-          setMenuOpen(false);
-          setTourOpen(true);
-        }}
       />
 
       {/* 9. Fullscreen 3-Column Overlay Menu */}
       <MenuOverlay
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
-        onOpenTour={() => setTourOpen(true)}
         onOpenPortal={() => setPortalOpen(true)}
         onOpenNewsArchive={() => setArchiveOpen(true)}
       />
@@ -123,16 +117,13 @@ export function App() {
           onPillarSelect={handlePillarSelect}
         />
 
-        {/* 4. Editorial "Sobre Nosotros" Split + 16:9 Institutional Video Player */}
-        <AboutEditorialSection
-          onOpenPortal={() => setPortalOpen(true)}
-          onOpenTour={() => setTourOpen(true)}
-        />
+        {/* 4. Editorial "Sobre Nosotros" Split + 4 Educational Levels + Interactive Real Photo Carousel */}
+        <AboutEditorialSection onOpenPortal={() => setPortalOpen(true)} />
 
-        {/* 5. Admissions Process Architectural Band */}
-        <AdmissionsSection onOpenTour={() => setTourOpen(true)} />
+        {/* 5. Admissions Process + Formulario Gestión 2027 (WhatsApp) */}
+        <AdmissionsSection />
 
-        {/* 6. Featured News & Events Horizontal Card Carousel */}
+        {/* 6. Featured News & Events 2026 Horizontal Card Carousel */}
         <NewsEventsCarousel
           onSelectArticle={(item) => setSelectedArticle(item)}
           onOpenArchive={() => setArchiveOpen(true)}
@@ -142,33 +133,28 @@ export function App() {
         <DownloadGuideSection />
       </main>
 
-      {/* 8. Institutional Footer & Newsletter Subscription */}
+      {/* 8. Institutional Footer, Map (#210) & Newsletter Subscription */}
       <Footer
-        onOpenTour={() => setTourOpen(true)}
         onOpenPortal={() => setPortalOpen(true)}
         onOpenNewsArchive={() => setArchiveOpen(true)}
       />
 
-      {/* Subtle Official Social Media Rail (Facebook, Instagram, TikTok — z-30, hidden on print) */}
+      {/* Official Social Media Rail (Facebook, Instagram, TikTok) */}
       <FloatingSocialRail />
 
       {/* Functional Interactive Modals */}
       <SearchModal
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
-        onOpenTour={() => setTourOpen(true)}
         onOpenPortal={() => setPortalOpen(true)}
         onSelectArticle={(item) => setSelectedArticle(item)}
       />
-
-      <TourAdmissionsModal open={tourOpen} onClose={() => setTourOpen(false)} />
 
       <FieldingAppPortalModal open={portalOpen} onClose={() => setPortalOpen(false)} />
 
       <ArticleDetailModal
         article={selectedArticle}
         onClose={() => setSelectedArticle(null)}
-        onOpenTour={() => setTourOpen(true)}
       />
 
       <NewsArchiveModal

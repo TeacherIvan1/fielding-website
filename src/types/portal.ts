@@ -1,4 +1,4 @@
-export type MediaCategory = 'hero' | 'editorial' | 'news' | 'guides' | 'brand';
+export type MediaCategory = 'hero' | 'editorial' | 'news' | 'guides' | 'brand' | 'levels';
 
 export interface MediaAssetRef {
   id: string;
@@ -6,8 +6,9 @@ export interface MediaAssetRef {
   refPath: string;
   alt: string;
   category: MediaCategory;
-  aspectRatio: '16:9' | '16:10' | '3:4' | '1:1' | 'auto';
-  origin: 'generated' | 'enhanced-real' | 'vector-svg';
+  aspectRatio: '16:9' | '16:10' | '4:3' | '3:4' | '1:1' | 'auto';
+  origin: 'real-2026' | 'vector-svg';
+  objectPosition?: string;
   credit?: string;
 }
 
@@ -35,7 +36,7 @@ export interface HeroSlide {
   motto?: string;
   subtitle: string;
   ctaLabel: string;
-  ctaAction: 'about' | 'campus' | 'news' | 'admissions' | 'tour';
+  ctaAction: 'about' | 'life' | 'news' | 'admissions' | 'whatsapp';
   media: MediaAssetRef;
 }
 
@@ -46,8 +47,24 @@ export interface PillarCard {
   featuredTitle: string;
   description: string;
   targetSectionId: string;
-  actionType?: 'scroll' | 'tour' | 'portal';
+  actionType?: 'scroll' | 'whatsapp' | 'portal';
   media: MediaAssetRef;
+}
+
+export interface AcademicLevel {
+  id: 'inicial-1' | 'inicial-2' | 'primaria' | 'secundaria';
+  order: string;
+  stageLabel: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  highlights: string[];
+  media: MediaAssetRef;
+}
+
+export interface CourseOptionGroup {
+  groupLabel: string;
+  options: string[];
 }
 
 export interface EducationalPillar {
@@ -73,7 +90,7 @@ export interface AdmissionStep {
   icon: 'form' | 'docs' | 'payment' | 'interview';
 }
 
-export type AdmissionTrackId = 'nuevo' | 'traslado' | 'regular';
+export type AdmissionTrackId = 'regular' | 'nuevo' | 'traslado';
 
 export interface AdmissionTrack {
   id: AdmissionTrackId;
@@ -121,7 +138,7 @@ export interface NavSubItem {
   label: string;
   description: string;
   href: string;
-  action?: 'scroll' | 'tour' | 'portal' | 'guide' | 'news-all';
+  action?: 'scroll' | 'whatsapp' | 'portal' | 'guide' | 'news-all';
 }
 
 export interface NavSection {
@@ -137,14 +154,16 @@ export interface QuickLinkItem {
   badge?: string;
   href: string;
   external?: boolean;
-  action?: 'scroll' | 'tour' | 'portal' | 'guide';
+  action?: 'scroll' | 'whatsapp' | 'portal' | 'guide';
 }
 
-export interface VideoChapter {
+export interface InstitutionalCarouselSlide {
   id: string;
+  eventLabel: string;
+  category: string;
+  dateLabel: string;
   title: string;
   caption: string;
-  durationLabel: string;
   media: MediaAssetRef;
 }
 
@@ -162,6 +181,6 @@ export interface SearchableEntry {
   category: string;
   snippet: string;
   targetId?: string;
-  action?: 'scroll' | 'tour' | 'portal' | 'guide' | 'article';
+  action?: 'scroll' | 'whatsapp' | 'portal' | 'guide' | 'article';
   articleId?: string;
 }

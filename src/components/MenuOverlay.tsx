@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import {
   INSTITUTION_INFO,
   NAV_SECTIONS,
   OFFICIAL_SOCIAL_LINKS,
   QUICK_LINKS,
+  WHATSAPP_CONTACT_URL,
 } from '../data/fieldingData';
 import type { NavSubItem, QuickLinkItem } from '../types/portal';
 import { SocialIcon } from './SocialIcons';
@@ -13,7 +14,6 @@ import { SocialIcon } from './SocialIcons';
 interface MenuOverlayProps {
   open: boolean;
   onClose: () => void;
-  onOpenTour: () => void;
   onOpenPortal: () => void;
   onOpenNewsArchive: () => void;
 }
@@ -21,7 +21,6 @@ interface MenuOverlayProps {
 export const MenuOverlay: React.FC<MenuOverlayProps> = ({
   open,
   onClose,
-  onOpenTour,
   onOpenPortal,
   onOpenNewsArchive,
 }) => {
@@ -47,8 +46,8 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
 
   const handleSubItemClick = (item: NavSubItem) => {
     onClose();
-    if (item.action === 'tour') {
-      onOpenTour();
+    if (item.action === 'whatsapp') {
+      window.open(item.href, '_blank', 'noopener,noreferrer');
       return;
     }
     if (item.action === 'portal') {
@@ -67,8 +66,8 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
 
   const handleQuickLinkClick = (item: QuickLinkItem) => {
     onClose();
-    if (item.action === 'tour') {
-      onOpenTour();
+    if (item.action === 'whatsapp' || item.external) {
+      window.open(item.href, '_blank', 'noopener,noreferrer');
       return;
     }
     if (item.action === 'portal') {
@@ -91,7 +90,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
           animate={{ opacity: 1, y: 0 }}
           exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
           transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-x-0 top-[75px] sm:top-[87px] bottom-0 z-40 bg-white flex flex-col overflow-y-auto"
+          className="fixed inset-x-0 top-[103px] sm:top-[113px] bottom-0 z-40 bg-white flex flex-col overflow-y-auto"
         >
           {/* Main 3-column architectural navigation grid */}
           <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 max-w-[1440px] w-full mx-auto">
@@ -140,7 +139,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                   onClick={() => onClose()}
                   className="block py-1 hover:text-[#266b31] transition-colors"
                 >
-                  Contacto
+                  Contacto ({INSTITUTION_INFO.street})
                 </a>
                 <button
                   type="button"
@@ -190,7 +189,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
               </AnimatePresence>
             </div>
 
-            {/* Column 3: Quick Links (Snow White tinted rail) */}
+            {/* Column 3: Quick Links */}
             <div className="lg:col-span-4 px-6 sm:px-10 lg:px-14 py-8 lg:py-14 bg-[#FAFAF0]">
               <p className="font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-[#334155]/80 mb-6">
                 ENLACES RÁPIDOS
@@ -221,19 +220,19 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                   ADMISIONES {INSTITUTION_INFO.academicYear}
                 </p>
                 <p className="mt-2 text-sm text-[#334155] leading-relaxed">
-                  Conoce nuestras aulas de Primaria y Secundaria, laboratorios de robótica y el
-                  programa transversal de inglés MCER en Sucre.
+                  Conoce nuestra propuesta educativa en Nivel Inicial (1ra y 2da Sección), Primaria y
+                  Secundaria en <strong>{INSTITUTION_INFO.address}</strong>.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onOpenTour();
-                  }}
-                  className="mt-4 w-full bg-[#d6a427] hover:bg-[#c0901b] text-[#112e16] font-heading text-xs font-bold uppercase tracking-[0.14em] py-3 px-5 transition-colors"
+                <a
+                  href={WHATSAPP_CONTACT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={onClose}
+                  className="mt-4 w-full bg-[#d6a427] hover:bg-[#c0901b] text-[#112e16] font-heading text-xs font-bold uppercase tracking-[0.14em] py-3 px-5 inline-flex items-center justify-center gap-2 transition-colors"
                 >
-                  AGENDAR VISITA PRESENCIAL
-                </button>
+                  <MessageCircle className="w-4 h-4" />
+                  <span>CONTÁCTANOS POR WHATSAPP</span>
+                </a>
               </div>
             </div>
           </div>
@@ -263,10 +262,12 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                 </span>
                 <span>{INSTITUTION_INFO.address}</span>
                 <a
-                  href={INSTITUTION_INFO.phoneHref}
+                  href={WHATSAPP_CONTACT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="font-semibold text-[#0f172a] hover:text-[#266b31] tabular-nums"
                 >
-                  Tel. {INSTITUTION_INFO.phone}
+                  WhatsApp {INSTITUTION_INFO.phone}
                 </a>
                 <span>{INSTITUTION_INFO.hours}</span>
                 <a

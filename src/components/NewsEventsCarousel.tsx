@@ -42,7 +42,7 @@ export const NewsEventsCarousel: React.FC<NewsEventsCarouselProps> = ({
 
   return (
     <section id="noticias-eventos" className="relative bg-[#FAFAF0] py-20 lg:py-28 overflow-hidden">
-      {/* Vertical Light Green / Green Margin Accent Rule (matching frame_012) */}
+      {/* Vertical Light Green Margin Accent Rule */}
       <div
         aria-hidden="true"
         className="hidden lg:block absolute left-8 xl:left-14 top-0 bottom-0 w-[3px] bg-[#9ac29d]"
@@ -53,15 +53,15 @@ export const NewsEventsCarousel: React.FC<NewsEventsCarouselProps> = ({
           {/* Left Summary Column */}
           <div className="lg:col-span-4 lg:pr-6">
             <p className="font-heading text-[11px] font-bold uppercase tracking-[0.2em] text-[#0f172a]">
-              NOTICIAS Y EVENTOS
+              NOTICIAS Y EVENTOS • GESTIÓN 2026
             </p>
             <h2 className="mt-4 font-heading text-3xl sm:text-4xl lg:text-[40px] font-semibold leading-[1.14] tracking-[-0.02em] text-[#0f172a]">
               Noticias y eventos <span className="text-[#266b31]">destacados</span>
             </h2>
             <p className="mt-6 text-[15px] text-[#334155] leading-[1.75]">
-              Desde campeonatos de robótica y olimpiadas científicas hasta ferias culturales y
-              jornadas deportivas, en el Colegio Fielding Bolivia cada semana se vive con
-              propósito. Mantente informado sobre nuestras actividades más recientes.
+              Desde nuestro VI Aniversario, Olimpiadas Científicas FICAM y Torneo de Robótica
+              MSTRONIC hasta Recicla Emprende, Fielding’s Oscar y salidas ecológicas al Biocentro
+              CEFIR VERA en Yotala.
             </p>
 
             <div className="mt-8">
@@ -70,7 +70,7 @@ export const NewsEventsCarousel: React.FC<NewsEventsCarouselProps> = ({
                 onClick={onOpenArchive}
                 className="bg-white hover:bg-[#1b4e23] text-[#0f172a] hover:text-white border border-[#C8CDD2] hover:border-[#1b4e23] font-heading text-xs font-bold uppercase tracking-[0.16em] px-9 py-4 transition-all duration-200 ease-editorial"
               >
-                VER MÁS
+                VER TODOS LOS EVENTOS
               </button>
             </div>
           </div>
@@ -96,7 +96,7 @@ export const NewsEventsCarousel: React.FC<NewsEventsCarouselProps> = ({
                         onFocus={() => setHoveredCardId(item.id)}
                         className="relative h-full group"
                       >
-                        {/* Signature deep institutional green offset plate revealed smoothly on hover/active (frame_012) */}
+                        {/* Signature deep institutional green offset plate revealed smoothly on hover/active */}
                         <div
                           aria-hidden="true"
                           className={`absolute inset-0 bg-[#1b4e23] transition-all duration-300 ease-editorial pointer-events-none ${
@@ -118,12 +118,13 @@ export const NewsEventsCarousel: React.FC<NewsEventsCarouselProps> = ({
                               src={item.media.src}
                               alt={item.media.alt}
                               decoding="async"
-                              className="w-full h-full object-cover object-center transition-transform duration-500 ease-editorial group-hover:scale-[1.035]"
+                              style={{ objectPosition: item.media.objectPosition ?? 'center 25%' }}
+                              className="w-full h-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.035]"
                             />
                             <span
                               className={`absolute top-4 left-4 font-heading text-[10px] font-bold uppercase tracking-[0.18em] px-4 py-1.5 rounded-full backdrop-blur-md ${
                                 item.kind === 'NOTICIA'
-                                  ? 'bg-white/85 text-[#1b4e23]'
+                                  ? 'bg-white/90 text-[#1b4e23]'
                                   : 'bg-[#d6a427]/95 text-[#112e16]'
                               }`}
                             >
@@ -175,8 +176,8 @@ export const NewsEventsCarousel: React.FC<NewsEventsCarouselProps> = ({
               </div>
             </div>
 
-            {/* Bottom Circular Carousel Navigation Controls (matching frame_012 & frame_014) */}
-            <div className="mt-8 flex items-center justify-between gap-4">
+            {/* Bottom Circular Carousel Navigation Controls */}
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <button
                   type="button"
@@ -196,7 +197,7 @@ export const NewsEventsCarousel: React.FC<NewsEventsCarouselProps> = ({
                 </button>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 {Array.from({ length: maxStart + 1 }).map((_, idx) => (
                   <button
                     key={idx}
@@ -211,7 +212,7 @@ export const NewsEventsCarousel: React.FC<NewsEventsCarouselProps> = ({
                   />
                 ))}
                 <span className="ml-2 font-heading text-xs font-semibold text-[#334155] tabular-nums">
-                  0{startIndex + 1} / 0{maxStart + 1}
+                  {String(startIndex + 1).padStart(2, '0')} / {String(maxStart + 1).padStart(2, '0')}
                 </span>
               </div>
             </div>

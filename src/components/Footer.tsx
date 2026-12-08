@@ -1,22 +1,29 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
+import {
+  CheckCircle2,
+  Clock,
+  ExternalLink,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from 'lucide-react';
 import {
   FIELDING_APP_URL,
   INSTITUTION_INFO,
   OFFICIAL_EDUCATION_LINKS,
   OFFICIAL_SOCIAL_LINKS,
+  WHATSAPP_CONTACT_URL,
 } from '../data/fieldingData';
 import { FieldingLogo } from './FieldingLogo';
 import { SocialIcon } from './SocialIcons';
 
 interface FooterProps {
-  onOpenTour: () => void;
   onOpenPortal: () => void;
   onOpenNewsArchive: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
-  onOpenTour,
   onOpenPortal,
   onOpenNewsArchive,
 }) => {
@@ -39,7 +46,7 @@ export const Footer: React.FC<FooterProps> = ({
 
   return (
     <footer id="contacto" className="w-full">
-      {/* Top solid institutional green accent band (matching frame_018) */}
+      {/* Top solid institutional green accent band */}
       <div className="w-full h-[5px] bg-[#266b31]" />
 
       {/* Part 1: White Newsletter / Boletín Strip */}
@@ -60,7 +67,7 @@ export const Footer: React.FC<FooterProps> = ({
             </h2>
 
             {!showSubscribeForm && !subscribed && (
-              <div className="mt-7">
+              <div className="mt-7 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => setShowSubscribeForm(true)}
@@ -68,6 +75,15 @@ export const Footer: React.FC<FooterProps> = ({
                 >
                   SUSCRIBIRSE AL BOLETÍN
                 </button>
+                <a
+                  href={WHATSAPP_CONTACT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-[#d6a427] hover:bg-[#c0901b] text-[#112e16] font-heading text-xs font-bold uppercase tracking-[0.16em] px-7 py-4 inline-flex items-center gap-2 transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>CONTÁCTANOS</span>
+                </a>
               </div>
             )}
 
@@ -132,9 +148,9 @@ export const Footer: React.FC<FooterProps> = ({
                 NUESTRA IDENTIDAD EN BOLIVIA
               </h3>
               <p className="mt-4 text-xs sm:text-[13px] text-[#e8f3e9]/90 leading-[1.75]">
-                Desde Sucre, Chuquisaca, formamos estudiantes íntegros con conciencia ambiental,
-                excelencia académica, dominio del inglés y competencias STEAM para liderar el
-                futuro.
+                Desde {INSTITUTION_INFO.address}, formamos estudiantes íntegros desde Nivel Inicial
+                (1ra y 2da Sección) hasta Secundaria con conciencia ambiental, inglés MCER y
+                excelencia STEAM.
               </p>
             </div>
 
@@ -150,18 +166,18 @@ export const Footer: React.FC<FooterProps> = ({
                   </a>
                 </li>
                 <li>
-                  <a href="#enfoque-educativo" className="hover:text-[#d6a427] transition-colors">
-                    Enfoque STEAM y Valores
+                  <a href="#niveles-educativos" className="hover:text-[#d6a427] transition-colors">
+                    Niveles Educativos (4 Etapas)
                   </a>
                 </li>
                 <li>
                   <a href="#enfoque-educativo" className="hover:text-[#d6a427] transition-colors">
-                    Clubes Extracurriculares
+                    Enfoque STEAM y Clubes
                   </a>
                 </li>
                 <li>
-                  <a href="#video-institucional" className="hover:text-[#d6a427] transition-colors">
-                    Video Institucional
+                  <a href="#vida-institucional" className="hover:text-[#d6a427] transition-colors">
+                    Vida Institucional 2026
                   </a>
                 </li>
               </ul>
@@ -174,8 +190,11 @@ export const Footer: React.FC<FooterProps> = ({
               </h3>
               <ul className="mt-4 space-y-2.5 text-xs sm:text-[13px] text-[#e8f3e9]/90">
                 <li>
-                  <a href="#preinscripcion-2027" className="hover:text-[#d6a427] transition-colors">
-                    Preinscripción en Línea
+                  <a
+                    href="#formulario-gestion-2027"
+                    className="hover:text-[#d6a427] transition-colors"
+                  >
+                    Formulario Gestión 2027
                   </a>
                 </li>
                 <li>
@@ -184,13 +203,14 @@ export const Footer: React.FC<FooterProps> = ({
                   </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={onOpenTour}
-                    className="hover:text-[#d6a427] transition-colors text-left"
+                  <a
+                    href={WHATSAPP_CONTACT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#d6a427] transition-colors"
                   >
-                    Agendar Visita al Campus
-                  </button>
+                    Contáctanos por WhatsApp
+                  </a>
                 </li>
                 <li>
                   <a href="#guia-gratuita" className="hover:text-[#d6a427] transition-colors">
@@ -217,7 +237,7 @@ export const Footer: React.FC<FooterProps> = ({
                 </li>
                 <li>
                   <a href="#noticias-eventos" className="hover:text-[#d6a427] transition-colors">
-                    Últimas Noticias
+                    Eventos Gestión 2026
                   </a>
                 </li>
                 <li>
@@ -226,7 +246,7 @@ export const Footer: React.FC<FooterProps> = ({
                     onClick={onOpenNewsArchive}
                     className="hover:text-[#d6a427] transition-colors text-left"
                   >
-                    Archivo de Eventos
+                    Archivo Fotográfico 2026
                   </button>
                 </li>
                 <li>
@@ -237,10 +257,10 @@ export const Footer: React.FC<FooterProps> = ({
               </ul>
             </div>
 
-            {/* Column 5: Enlaces Oficiales (Ministerio de Educación & DDE Chuquisaca) */}
+            {/* Column 5: Enlaces Oficiales & Mapa */}
             <div className="lg:col-span-3">
               <h3 className="font-heading text-[11px] font-bold uppercase tracking-[0.2em] text-[#d6a427]">
-                ENLACES OFICIALES
+                ENLACES Y UBICACIÓN
               </h3>
               <ul className="mt-4 space-y-3 text-xs sm:text-[13px] text-[#e8f3e9]/90">
                 {OFFICIAL_EDUCATION_LINKS.map((link) => (
@@ -267,20 +287,50 @@ export const Footer: React.FC<FooterProps> = ({
                     <ExternalLink className="w-3.5 h-3.5 mt-0.5 shrink-0" />
                   </a>
                 </li>
+                <li>
+                  <a
+                    href={INSTITUTION_INFO.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-start gap-2 text-[#d6a427] hover:underline font-semibold transition-colors"
+                  >
+                    <MapPin className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+                    <span>Ver mapa: {INSTITUTION_INFO.address}</span>
+                    <ExternalLink className="w-3 h-3 mt-1 shrink-0" />
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
 
-          {/* Bottom Official Sucre Contact Details, Official Socials & Legal Row */}
-          <div className="pt-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+          {/* Interactive Location Map Strip + Official Contact Details */}
+          <div className="pt-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
             {/* Official Sucre Contact Info */}
-            <div className="md:col-span-5 space-y-1.5 text-xs text-[#e8f3e9]/90">
+            <div className="md:col-span-4 space-y-2 text-xs text-[#e8f3e9]/90">
               <p className="font-heading text-sm font-bold text-white mb-2">
                 {INSTITUTION_INFO.name}
               </p>
               <p className="flex items-center gap-2">
                 <MapPin className="w-3.5 h-3.5 text-[#d6a427] shrink-0" />
-                <span>{INSTITUTION_INFO.address}</span>
+                <a
+                  href={INSTITUTION_INFO.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold hover:text-[#d6a427] transition-colors"
+                >
+                  {INSTITUTION_INFO.address}
+                </a>
+              </p>
+              <p className="flex items-center gap-2">
+                <MessageCircle className="w-3.5 h-3.5 text-[#d6a427] shrink-0" />
+                <a
+                  href={WHATSAPP_CONTACT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#d6a427] transition-colors font-semibold tabular-nums"
+                >
+                  WhatsApp: {INSTITUTION_INFO.phone}
+                </a>
               </p>
               <p className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-[#d6a427] shrink-0" />
@@ -288,7 +338,7 @@ export const Footer: React.FC<FooterProps> = ({
                   href={INSTITUTION_INFO.phoneHref}
                   className="hover:text-[#d6a427] transition-colors tabular-nums"
                 >
-                  {INSTITUTION_INFO.phone}
+                  Tel. {INSTITUTION_INFO.phone}
                 </a>
               </p>
               <p className="flex items-center gap-2">
@@ -306,39 +356,67 @@ export const Footer: React.FC<FooterProps> = ({
               </p>
             </div>
 
-            {/* Official Social Media Icons (Facebook, Instagram, TikTok) */}
-            <div className="md:col-span-3 flex items-center md:justify-center gap-3">
-              {OFFICIAL_SOCIAL_LINKS.map((social) => (
-                <a
-                  key={social.id}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.ariaLabel}
-                  title={`${social.label} • ${social.handle}`}
-                  className="w-10 h-10 rounded-full border border-white/25 hover:border-[#d6a427] hover:bg-[#d6a427] hover:text-[#112e16] inline-flex items-center justify-center transition-all duration-200"
-                >
-                  <SocialIcon platform={social.id} className="w-4 h-4" />
-                </a>
-              ))}
+            {/* Map Location Card (Calle Arenales #210, Sucre) */}
+            <div className="md:col-span-4">
+              <div className="bg-[#133818] border border-white/15 p-3">
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-[#d6a427]">
+                    Mapa · {INSTITUTION_INFO.street}
+                  </span>
+                  <a
+                    href={INSTITUTION_INFO.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-heading text-[10px] font-bold uppercase tracking-wider text-[#9ac29d] hover:text-white inline-flex items-center gap-1"
+                  >
+                    <span>Google Maps</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+                <iframe
+                  title="Ubicación Colegio Fielding Bolivia — Calle Arenales #210, Sucre"
+                  src="https://maps.google.com/maps?q=Calle%20Arenales%20210%2C%20Sucre%2C%20Bolivia&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="w-full h-32 border-0 bg-[#0e2612]"
+                />
+              </div>
             </div>
 
-            {/* Copyright & Fielding App Direct Link */}
-            <div className="md:col-span-4 md:text-right space-y-1 text-xs text-[#e8f3e9]/80">
-              <p>
-                © {INSTITUTION_INFO.copyrightYear} {INSTITUTION_INFO.name}
-              </p>
-              <p>Todos los derechos reservados • Sucre, Bolivia</p>
-              <p>
-                <a
-                  href={FIELDING_APP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#d6a427] hover:underline font-semibold"
-                >
-                  Portal Académico Fielding App ↗
-                </a>
-              </p>
+            {/* Official Social Media Icons & Copyright */}
+            <div className="md:col-span-4 flex flex-col md:items-end gap-4">
+              <div className="flex items-center gap-3">
+                {OFFICIAL_SOCIAL_LINKS.map((social) => (
+                  <a
+                    key={social.id}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.ariaLabel}
+                    title={`${social.label} • ${social.handle}`}
+                    className="w-10 h-10 rounded-full border border-white/25 hover:border-[#d6a427] hover:bg-[#d6a427] hover:text-[#112e16] inline-flex items-center justify-center transition-all duration-200"
+                  >
+                    <SocialIcon platform={social.id} className="w-4 h-4" />
+                  </a>
+                ))}
+              </div>
+
+              <div className="md:text-right space-y-1 text-xs text-[#e8f3e9]/80">
+                <p>
+                  © {INSTITUTION_INFO.copyrightYear} {INSTITUTION_INFO.name}
+                </p>
+                <p>Todos los derechos reservados • {INSTITUTION_INFO.address}</p>
+                <p>
+                  <a
+                    href={FIELDING_APP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#d6a427] hover:underline font-semibold"
+                  >
+                    Portal Académico Fielding App ↗
+                  </a>
+                </p>
+              </div>
             </div>
           </div>
         </div>
