@@ -9,7 +9,6 @@ import {
   Phone,
 } from 'lucide-react';
 import {
-  FIELDING_APP_URL,
   INSTITUTION_INFO,
   OFFICIAL_EDUCATION_LINKS,
   OFFICIAL_SOCIAL_LINKS,
@@ -19,12 +18,10 @@ import { FieldingLogo } from './FieldingLogo';
 import { SocialIcon } from './SocialIcons';
 
 interface FooterProps {
-  onOpenPortal: () => void;
   onOpenNewsArchive: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
-  onOpenPortal,
   onOpenNewsArchive,
 }) => {
   const [showSubscribeForm, setShowSubscribeForm] = useState(false);
@@ -220,21 +217,12 @@ export const Footer: React.FC<FooterProps> = ({
               </ul>
             </div>
 
-            {/* Column 4: Noticias y Portal */}
+            {/* Column 4: Noticias y Comunidad */}
             <div className="lg:col-span-2">
               <h3 className="font-heading text-[11px] font-bold uppercase tracking-[0.2em] text-[#d6a427]">
                 COMUNIDAD
               </h3>
               <ul className="mt-4 space-y-2.5 text-xs sm:text-[13px] text-[#e8f3e9]/90">
-                <li>
-                  <button
-                    type="button"
-                    onClick={onOpenPortal}
-                    className="font-semibold text-[#9ac29d] hover:text-[#d6a427] transition-colors text-left"
-                  >
-                    Fielding App (Portal)
-                  </button>
-                </li>
                 <li>
                   <a href="#noticias-eventos" className="hover:text-[#d6a427] transition-colors">
                     Eventos Gestión 2026
@@ -252,6 +240,16 @@ export const Footer: React.FC<FooterProps> = ({
                 <li>
                   <a href="#boletin" className="hover:text-[#d6a427] transition-colors">
                     Boletín Institucional
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={WHATSAPP_CONTACT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#9ac29d] hover:text-[#d6a427] transition-colors"
+                  >
+                    Atención por WhatsApp
                   </a>
                 </li>
               </ul>
@@ -276,17 +274,6 @@ export const Footer: React.FC<FooterProps> = ({
                     </a>
                   </li>
                 ))}
-                <li>
-                  <a
-                    href={FIELDING_APP_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-start gap-2 text-[#9ac29d] hover:text-[#d6a427] font-semibold transition-colors group"
-                  >
-                    <span>Plataforma Académica Fielding App</span>
-                    <ExternalLink className="w-3.5 h-3.5 mt-0.5 shrink-0" />
-                  </a>
-                </li>
                 <li>
                   <a
                     href={INSTITUTION_INFO.mapsUrl}
@@ -406,16 +393,6 @@ export const Footer: React.FC<FooterProps> = ({
                   © {INSTITUTION_INFO.copyrightYear} {INSTITUTION_INFO.name}
                 </p>
                 <p>Todos los derechos reservados • {INSTITUTION_INFO.address}</p>
-                <p>
-                  <a
-                    href={FIELDING_APP_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#d6a427] hover:underline font-semibold"
-                  >
-                    Portal Académico Fielding App ↗
-                  </a>
-                </p>
               </div>
             </div>
           </div>

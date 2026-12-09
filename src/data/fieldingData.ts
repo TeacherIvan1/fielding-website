@@ -5,7 +5,6 @@ import type {
   DownloadableGuide,
   EducationalPillar,
   ExtracurricularClub,
-  FieldingAppRole,
   HeroSlide,
   InstitutionalCarouselSlide,
   MediaAssetRef,
@@ -16,9 +15,6 @@ import type {
   QuickLinkItem,
   SocialLink,
 } from '../types/portal';
-
-export const FIELDING_APP_URL =
-  import.meta.env.VITE_FIELDING_APP_URL || 'https://teacherivan1.github.io/fielding-project/';
 
 export const WHATSAPP_ADMIN_NUMBER = '59172893007';
 
@@ -154,7 +150,7 @@ export const EDUCATIONAL_APPROACH: readonly EducationalPillar[] = [
     id: 'innovacion-tecnologica',
     title: 'Innovación Tecnológica y Herramientas Digitales',
     description:
-      'Integramos computación, robótica educativa y seguimiento escolar transparente mediante la plataforma Fielding App.',
+      'Integramos computación, robótica educativa y herramientas digitales interactivas para fortalecer el aprendizaje en aula.',
     icon: 'tech',
   },
 ] as const;
@@ -736,7 +732,7 @@ export const ACADEMIC_LEVELS: readonly AcademicLevel[] = [
     highlights: [
       'Currículo oficial SEP / SIGED enriquecido con STEAM',
       'Ferias de Lenguaje, Matemáticas y Recicla Emprende',
-      'Seguimiento 4D transparente en Fielding App',
+      'Acompañamiento pedagógico cercano junto a las familias',
     ],
     media: MEDIA_ASSETS.nivelPrimarioFoto,
   },
@@ -1126,7 +1122,7 @@ export const DOWNLOADABLE_GUIDE: DownloadableGuide = {
   bulletPoints: [
     'Oferta completa en Inicial (1ra y 2da Sección), Primaria y Secundaria',
     'Enfoque STEAM, conciencia ambiental e inglés transversal MCER (A1–C1)',
-    'Seguimiento escolar transparente en tiempo real con Fielding App',
+    'Acompañamiento pedagógico cercano y comunicación directa con las familias',
     'Atención cercana en Calle Arenales #210, Sucre (+591 72893007)',
   ],
   ctaLabel: 'DESCARGAR PDF',
@@ -1200,13 +1196,6 @@ export const NAV_SECTIONS: NavSection[] = [
         href: '#enfoque-educativo',
         action: 'scroll',
       },
-      {
-        id: 'fielding-app-nav',
-        label: 'Fielding App • Seguimiento 4D',
-        description: 'Boletines, agenda escolar y comunicación docente en tiempo real.',
-        href: '#portal',
-        action: 'portal',
-      },
     ],
   },
   {
@@ -1251,10 +1240,10 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       {
         id: 'familias',
-        label: 'Portal de Padres de Familia',
-        description: 'Acceso directo a Fielding App para seguimiento estudiantil.',
-        href: '#portal',
-        action: 'portal',
+        label: 'Atención a Padres de Familia',
+        description: 'Comunicación directa con Secretaría y Dirección en Calle Arenales #210.',
+        href: '#contacto',
+        action: 'scroll',
       },
       {
         id: 'estudiantes',
@@ -1264,11 +1253,11 @@ export const NAV_SECTIONS: NavSection[] = [
         action: 'scroll',
       },
       {
-        id: 'docentes',
-        label: 'Cuerpo Docente y PDC',
-        description: 'Planificación curricular oficial y cuadernos pedagógicos.',
-        href: '#portal',
-        action: 'portal',
+        id: 'vida-comunidad-nav',
+        label: 'Vida Institucional · Galería 2026',
+        description: 'Fotografías reales de nuestra comunidad educativa en acción.',
+        href: '#vida-institucional',
+        action: 'scroll',
       },
       {
         id: 'boletin-nav',
@@ -1324,13 +1313,6 @@ export const QUICK_LINKS: QuickLinkItem[] = [
     action: 'scroll',
   },
   {
-    id: 'ql-fielding-app',
-    label: 'Fielding App (Portal)',
-    badge: 'EN VIVO',
-    href: '#portal',
-    action: 'portal',
-  },
-  {
     id: 'ql-noticias',
     label: 'Eventos Gestión 2026',
     href: '#noticias-eventos',
@@ -1348,43 +1330,5 @@ export const QUICK_LINKS: QuickLinkItem[] = [
     label: 'Sede Oficial: Calle Arenales #210',
     href: '#contacto',
     action: 'scroll',
-  },
-];
-
-export const FIELDING_APP_ROLES: FieldingAppRole[] = [
-  {
-    id: 'parent',
-    title: 'Padres de Familia',
-    subtitle: 'Calificaciones 4D en vivo, boletines, agenda escolar y chat directo.',
-    badge: 'Familias',
-    demoUser: 'fam_aliaga.ramos',
-  },
-  {
-    id: 'student',
-    title: 'Estudiantes',
-    subtitle: 'Seguimiento de materias, tareas, nivel de inglés MCER y comunicados.',
-    badge: 'Estudiantes',
-    demoUser: 'est_aliaga.ramos',
-  },
-  {
-    id: 'teacher',
-    title: 'Docentes Titulares',
-    subtitle: 'Planificación PDC oficial SEP, planes de clase y Cuadernos Drive.',
-    badge: 'Docentes',
-    demoUser: 'prof_ivan.mancilla',
-  },
-  {
-    id: 'staff',
-    title: 'Personal Administrativo',
-    subtitle: 'Filiación estudiantil, comunicados institucionales y soporte familiar.',
-    badge: 'Administración',
-    demoUser: 'admin_secretaria',
-  },
-  {
-    id: 'admin',
-    title: 'Dirección General',
-    subtitle: 'Matriz SIGED centralizadora, cuadro de honor y auditoría académica.',
-    badge: 'Dirección',
-    demoUser: 'admin_direccion',
   },
 ];

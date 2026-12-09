@@ -26,9 +26,7 @@ import {
 import type { EducationalPillar, ExtracurricularClub } from '../types/portal';
 import { InstitutionalPhotoCarousel } from './InstitutionalPhotoCarousel';
 
-interface AboutEditorialSectionProps {
-  onOpenPortal: () => void;
-}
+export const AboutEditorialSection: React.FC = () => {
 
 type AboutTabId = 'enfoque' | 'valores' | 'clubes';
 
@@ -52,9 +50,6 @@ const CLUB_ICONS: Record<
   sports: Trophy,
 };
 
-export const AboutEditorialSection: React.FC<AboutEditorialSectionProps> = ({
-  onOpenPortal,
-}) => {
   const [activeTab, setActiveTab] = useState<AboutTabId>('enfoque');
   const prefersReducedMotion = useReducedMotion();
 
@@ -112,7 +107,7 @@ export const AboutEditorialSection: React.FC<AboutEditorialSectionProps> = ({
               <strong>Nivel Inicial (1ra y 2da Sección)</strong>, pasando por{' '}
               <strong>Nivel Primario</strong> hasta <strong>Nivel Secundario</strong>. Nuestro enfoque
               pedagógico integra metodologías STEAM, conciencia ambiental, enseñanza transversal del
-              idioma inglés por niveles MCER y seguimiento familiar transparente con Fielding App.
+              idioma inglés por niveles MCER y acompañamiento cercano junto a nuestras familias.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -126,10 +121,10 @@ export const AboutEditorialSection: React.FC<AboutEditorialSectionProps> = ({
 
               <button
                 type="button"
-                onClick={onOpenPortal}
+                onClick={() => handleScrollToSection('formulario-gestion-2027')}
                 className="font-heading text-xs font-bold uppercase tracking-[0.14em] text-[#1b4e23] hover:text-[#266b31] px-4 py-3 editorial-underline"
               >
-                EXPLORAR FIELDING APP
+                FORMULARIO GESTIÓN 2027
               </button>
             </div>
           </div>

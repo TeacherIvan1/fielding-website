@@ -14,14 +14,12 @@ import { SocialIcon } from './SocialIcons';
 interface MenuOverlayProps {
   open: boolean;
   onClose: () => void;
-  onOpenPortal: () => void;
   onOpenNewsArchive: () => void;
 }
 
 export const MenuOverlay: React.FC<MenuOverlayProps> = ({
   open,
   onClose,
-  onOpenPortal,
   onOpenNewsArchive,
 }) => {
   const [activeSectionId, setActiveSectionId] = useState<string>(NAV_SECTIONS[0].id);
@@ -50,10 +48,6 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
       window.open(item.href, '_blank', 'noopener,noreferrer');
       return;
     }
-    if (item.action === 'portal') {
-      onOpenPortal();
-      return;
-    }
     if (item.action === 'news-all') {
       onOpenNewsArchive();
       return;
@@ -68,10 +62,6 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
     onClose();
     if (item.action === 'whatsapp' || item.external) {
       window.open(item.href, '_blank', 'noopener,noreferrer');
-      return;
-    }
-    if (item.action === 'portal') {
-      onOpenPortal();
       return;
     }
     const target = document.querySelector(item.href);
@@ -141,16 +131,13 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                 >
                   Contacto ({INSTITUTION_INFO.street})
                 </a>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onOpenPortal();
-                  }}
-                  className="block py-1 text-left font-semibold text-[#1b4e23] hover:text-[#266b31] transition-colors"
+                <a
+                  href="#formulario-gestion-2027"
+                  onClick={() => onClose()}
+                  className="block py-1 font-semibold text-[#1b4e23] hover:text-[#266b31] transition-colors"
                 >
-                  Portal Académico Fielding App
-                </button>
+                  Formulario Gestión 2027
+                </a>
               </div>
             </div>
 

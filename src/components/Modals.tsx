@@ -2,28 +2,19 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
-  BookOpen,
-  Building2,
   Calendar,
   CheckCircle2,
-  ExternalLink,
-  GraduationCap,
   MapPin,
   MessageCircle,
   Search,
-  ShieldCheck,
-  Users,
   X,
 } from 'lucide-react';
 import {
-  FIELDING_APP_ROLES,
-  FIELDING_APP_URL,
   INSTITUTION_INFO,
   NEWS_EVENTS,
   WHATSAPP_CONTACT_URL,
 } from '../data/fieldingData';
 import type { NewsEventItem, NewsEventKind, SearchableEntry } from '../types/portal';
-import { FieldingLogo } from './FieldingLogo';
 
 function useEscapeClose(open: boolean, onClose: () => void) {
   useEffect(() => {
@@ -47,14 +38,12 @@ function useEscapeClose(open: boolean, onClose: () => void) {
 interface SearchModalProps {
   open: boolean;
   onClose: () => void;
-  onOpenPortal: () => void;
   onSelectArticle: (item: NewsEventItem) => void;
 }
 
 export const SearchModal: React.FC<SearchModalProps> = ({
   open,
   onClose,
-  onOpenPortal,
   onSelectArticle,
 }) => {
   const [query, setQuery] = useState('');
@@ -107,13 +96,6 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         action: 'whatsapp',
       },
       {
-        id: 'sec-portal',
-        title: 'Fielding App — Portal Académico en Tiempo Real',
-        category: 'Plataforma',
-        snippet: 'Acceso para Padres, Estudiantes, Docentes, Administrativos y Dirección General.',
-        action: 'portal',
-      },
-      {
         id: 'sec-guide',
         title: 'Guía Gratuita PDF: Cómo elegir el colegio ideal para tus hijos',
         category: 'Descarga Gratuita',
@@ -148,10 +130,6 @@ export const SearchModal: React.FC<SearchModalProps> = ({
     onClose();
     if (entry.action === 'whatsapp') {
       window.open(WHATSAPP_CONTACT_URL, '_blank', 'noopener,noreferrer');
-      return;
-    }
-    if (entry.action === 'portal') {
-      onOpenPortal();
       return;
     }
     if (entry.action === 'article' && entry.articleId) {
@@ -200,7 +178,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Buscar inicial, 2027, robótica, FICAM, inglés MCER, Fielding App..."
+                placeholder="Buscar inicial, 2027, robótica, FICAM, inglés MCER, eventos..."
                 className="flex-1 bg-transparent text-sm sm:text-base text-[#0f172a] placeholder:text-[#334155]/60 focus:outline-none"
               />
               <button
@@ -249,146 +227,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 };
 
 /* ============================================================================
- * 2. FIELDING APP PORTAL GATEWAY MODAL
- * ========================================================================== */
-interface FieldingAppPortalModalProps {
-  open: boolean;
-  onClose: () => void;
-}
-
-const ROLE_ICON_MAP = {
-  parent: Users,
-  student: GraduationCap,
-  teacher: BookOpen,
-  staff: Building2,
-  admin: ShieldCheck,
-};
-
-export const FieldingAppPortalModal: React.FC<FieldingAppPortalModalProps> = ({
-  open,
-  onClose,
-}) => {
-  const prefersReducedMotion = useReducedMotion();
-  useEscapeClose(open, onClose);
-
-  return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Acceso al Portal Académico Fielding App"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[70] bg-[#0f172a]/65 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={onClose}
-        >
-          <motion.div
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl bg-white shadow-2xl border border-[#C8CDD2] overflow-hidden max-h-[92vh] overflow-y-auto"
-          >
-            <div className="bg-[#1b4e23] text-white px-6 sm:px-8 py-6 flex items-center justify-between gap-4 border-b-4 border-[#d6a427]">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-white p-1.5 shrink-0">
-                  <FieldingLogo variant="emblem" size="sm" className="w-full h-full" />
-                </div>
-                <div>
-                  <p className="font-heading text-[10px] font-bold uppercase tracking-[0.22em] text-[#d6a427]">
-                    PLATAFORMA ACADÉMICA EN VIVO
-                  </p>
-                  <h2 className="mt-0.5 font-heading text-xl sm:text-2xl font-bold">
-                    Fielding App • Acceso Institucional
-                  </h2>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Cerrar portal Fielding App"
-                className="w-10 h-10 inline-flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="p-6 sm:p-8 bg-[#FAFAF0]">
-              <p className="text-sm text-[#334155] leading-relaxed mb-5">
-                Selecciona tu perfil para ingresar a <strong>Fielding App</strong> — seguimiento
-                curricular boliviano 4D, boletines oficiales, planificación PDC y comunicación
-                escolar directa.
-              </p>
-
-              <div className="space-y-2.5">
-                {FIELDING_APP_ROLES.map((role) => {
-                  const Icon = ROLE_ICON_MAP[role.id];
-                  const href = `${FIELDING_APP_URL}?role=${role.id}`;
-                  return (
-                    <a
-                      key={role.id}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-4 bg-white hover:bg-[#1b4e23] border border-[#C8CDD2]/75 hover:border-[#1b4e23] p-4 transition-all duration-200"
-                    >
-                      <div className="flex items-center gap-4 min-w-0">
-                        <div className="w-10 h-10 rounded-full bg-[#FAFAF0] group-hover:bg-white/15 text-[#266b31] group-hover:text-[#d6a427] border border-[#C8CDD2]/70 group-hover:border-white/20 flex items-center justify-center shrink-0 transition-colors">
-                          <Icon className="w-4 h-4" />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <span className="font-heading text-sm font-bold text-[#0f172a] group-hover:text-white transition-colors">
-                              {role.title}
-                            </span>
-                            <span className="font-heading text-[10px] font-bold uppercase tracking-wider bg-[#9ac29d]/30 group-hover:bg-[#d6a427] text-[#1b4e23] group-hover:text-[#112e16] px-2 py-0.5 transition-colors">
-                              {role.badge}
-                            </span>
-                          </div>
-                          <p className="text-xs text-[#334155] group-hover:text-white/85 mt-0.5 truncate transition-colors">
-                            {role.subtitle}
-                          </p>
-                        </div>
-                      </div>
-                      <ExternalLink className="w-4 h-4 text-[#266b31] group-hover:text-[#d6a427] shrink-0 transition-colors" />
-                    </a>
-                  );
-                })}
-              </div>
-
-              <div className="mt-6 pt-5 border-t border-[#C8CDD2]/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                <span className="text-xs text-[#334155]">
-                  Soporte institucional:{' '}
-                  <a
-                    href={`mailto:${INSTITUTION_INFO.supportEmail}`}
-                    className="font-semibold text-[#266b31] hover:underline"
-                  >
-                    {INSTITUTION_INFO.supportEmail}
-                  </a>
-                </span>
-                <a
-                  href={FIELDING_APP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-[#d6a427] hover:bg-[#c0901b] text-[#112e16] font-heading text-xs font-bold uppercase tracking-[0.14em] px-6 py-3 inline-flex items-center gap-2 transition-colors"
-                >
-                  <span>IR A FIELDING APP</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-};
-
-/* ============================================================================
- * 3. ARTICLE DETAIL MODAL
+ * 2. ARTICLE DETAIL MODAL
  * ========================================================================== */
 interface ArticleDetailModalProps {
   article: NewsEventItem | null;
@@ -513,7 +352,7 @@ export const ArticleDetailModal: React.FC<ArticleDetailModalProps> = ({
 };
 
 /* ============================================================================
- * 4. FULL NEWS & EVENTS ARCHIVE MODAL
+ * 3. FULL NEWS & EVENTS ARCHIVE MODAL
  * ========================================================================== */
 interface NewsArchiveModalProps {
   open: boolean;

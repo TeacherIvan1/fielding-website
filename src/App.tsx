@@ -10,7 +10,6 @@ import { HeroCarousel } from './components/HeroCarousel';
 import { MenuOverlay } from './components/MenuOverlay';
 import {
   ArticleDetailModal,
-  FieldingAppPortalModal,
   NewsArchiveModal,
   SearchModal,
 } from './components/Modals';
@@ -23,7 +22,6 @@ export function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [portalOpen, setPortalOpen] = useState(false);
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [selectedArticle, setSelectedArticle] = useState<NewsEventItem | null>(null);
 
@@ -65,10 +63,6 @@ export function App() {
         window.open(WHATSAPP_CONTACT_URL, '_blank', 'noopener,noreferrer');
         return;
       }
-      if (card.actionType === 'portal') {
-        setPortalOpen(true);
-        return;
-      }
       scrollToSection(card.targetSectionId);
     },
     [scrollToSection]
@@ -95,17 +89,12 @@ export function App() {
           setMenuOpen(false);
           setSearchOpen(true);
         }}
-        onOpenPortal={() => {
-          setMenuOpen(false);
-          setPortalOpen(true);
-        }}
       />
 
       {/* 9. Fullscreen 3-Column Overlay Menu */}
       <MenuOverlay
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
-        onOpenPortal={() => setPortalOpen(true)}
         onOpenNewsArchive={() => setArchiveOpen(true)}
       />
 
@@ -118,7 +107,7 @@ export function App() {
         />
 
         {/* 4. Editorial "Sobre Nosotros" Split + 4 Educational Levels + Interactive Real Photo Carousel */}
-        <AboutEditorialSection onOpenPortal={() => setPortalOpen(true)} />
+        <AboutEditorialSection />
 
         {/* 5. Admissions Process + Formulario Gestión 2027 (WhatsApp) */}
         <AdmissionsSection />
@@ -135,7 +124,6 @@ export function App() {
 
       {/* 8. Institutional Footer, Map (#210) & Newsletter Subscription */}
       <Footer
-        onOpenPortal={() => setPortalOpen(true)}
         onOpenNewsArchive={() => setArchiveOpen(true)}
       />
 
@@ -146,11 +134,8 @@ export function App() {
       <SearchModal
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
-        onOpenPortal={() => setPortalOpen(true)}
         onSelectArticle={(item) => setSelectedArticle(item)}
       />
-
-      <FieldingAppPortalModal open={portalOpen} onClose={() => setPortalOpen(false)} />
 
       <ArticleDetailModal
         article={selectedArticle}

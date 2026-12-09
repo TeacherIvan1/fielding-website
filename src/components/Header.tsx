@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Clock, MapPin, Menu, MessageCircle, Search, User, X } from 'lucide-react';
+import { Clock, MapPin, Menu, MessageCircle, Search, X } from 'lucide-react';
 import { FieldingLogo } from './FieldingLogo';
 import { INSTITUTION_INFO, WHATSAPP_CONTACT_URL } from '../data/fieldingData';
 
@@ -7,14 +7,12 @@ interface HeaderProps {
   menuOpen: boolean;
   onToggleMenu: () => void;
   onOpenSearch: () => void;
-  onOpenPortal: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   menuOpen,
   onToggleMenu,
   onOpenSearch,
-  onOpenPortal,
 }) => {
   const [scrolled, setScrolled] = useState(false);
 
@@ -67,7 +65,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Main Sticky Header Navigation Bar */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 h-[68px] sm:h-[78px] flex items-center justify-between gap-3">
-        {/* Left utility icons: Hamburger / Close, Portal Account, Search */}
+        {/* Left utility icons: Hamburger / Close, Search */}
         <div className="flex items-center gap-1 sm:gap-2">
           <button
             type="button"
@@ -82,16 +80,6 @@ export const Header: React.FC<HeaderProps> = ({
             ) : (
               <Menu className="w-[22px] h-[22px] stroke-[1.75]" />
             )}
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenPortal}
-            aria-label="Acceso a Fielding App (Portal Académico)"
-            title="Fielding App — Portal Académico"
-            className="w-11 h-11 inline-flex items-center justify-center text-[#0f172a] hover:text-[#266b31] hover:bg-[#FAFAF0] transition-colors duration-200"
-          >
-            <User className="w-[20px] h-[20px] stroke-[1.75]" />
           </button>
 
           <button

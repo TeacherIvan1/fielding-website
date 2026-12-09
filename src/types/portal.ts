@@ -47,7 +47,7 @@ export interface PillarCard {
   featuredTitle: string;
   description: string;
   targetSectionId: string;
-  actionType?: 'scroll' | 'whatsapp' | 'portal';
+  actionType?: 'scroll' | 'whatsapp';
   media: MediaAssetRef;
 }
 
@@ -138,7 +138,7 @@ export interface NavSubItem {
   label: string;
   description: string;
   href: string;
-  action?: 'scroll' | 'whatsapp' | 'portal' | 'guide' | 'news-all';
+  action?: 'scroll' | 'whatsapp' | 'guide' | 'news-all';
 }
 
 export interface NavSection {
@@ -154,7 +154,7 @@ export interface QuickLinkItem {
   badge?: string;
   href: string;
   external?: boolean;
-  action?: 'scroll' | 'whatsapp' | 'portal' | 'guide';
+  action?: 'scroll' | 'whatsapp' | 'guide';
 }
 
 export interface InstitutionalCarouselSlide {
@@ -167,20 +167,12 @@ export interface InstitutionalCarouselSlide {
   media: MediaAssetRef;
 }
 
-export interface FieldingAppRole {
-  id: 'admin' | 'staff' | 'teacher' | 'parent' | 'student';
-  title: string;
-  subtitle: string;
-  badge: string;
-  demoUser: string;
-}
-
 export interface SearchableEntry {
   id: string;
   title: string;
   category: string;
   snippet: string;
   targetId?: string;
-  action?: 'scroll' | 'whatsapp' | 'portal' | 'guide' | 'article';
+  action?: 'scroll' | 'whatsapp' | 'guide' | 'article';
   articleId?: string;
 }
