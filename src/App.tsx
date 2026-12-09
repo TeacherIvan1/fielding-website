@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
+import { Analytics } from '@vercel/analytics/react';
 import { AboutEditorialSection } from './components/AboutEditorialSection';
 import { AdmissionsSection } from './components/AdmissionsSection';
 import { DownloadGuideSection } from './components/DownloadGuideSection';
@@ -147,6 +148,9 @@ export function App() {
         onClose={() => setArchiveOpen(false)}
         onSelectArticle={(item) => setSelectedArticle(item)}
       />
+
+      {/* Vercel Web Analytics */}
+      <Analytics />
     </MotionConfig>
   );
 }
