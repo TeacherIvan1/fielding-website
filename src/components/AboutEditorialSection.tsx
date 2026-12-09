@@ -76,10 +76,8 @@ const CLUB_ICONS: Record<
             SOBRE NOSOTROS
           </p>
 
-          <h2 className="mt-5 font-heading text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] font-semibold leading-[1.14] tracking-[-0.02em] text-[#0f172a]">
-            Una Comunidad de{' '}
-            <span className="text-[#266b31]">Formación, Aprendizaje</span> y{' '}
-            <span className="text-[#266b31]">Vida</span>
+          <h2 className="mt-5 font-heading text-3xl sm:text-4xl lg:text-[40px] font-semibold leading-[1.14] tracking-[-0.02em] text-[#0f172a]">
+            Formación escolar en <span className="text-[#266b31]">Sucre</span> desde los primeros años
           </h2>
 
           <p className="mt-5 text-sm text-[#334155] leading-relaxed">
@@ -103,11 +101,11 @@ const CLUB_ICONS: Record<
           {/* Explanatory copy + Solid Fielding Gold CTA button */}
           <div className="px-6 sm:px-10 lg:px-16 pt-10 pb-12 lg:pt-14 lg:pb-16 max-w-2xl">
             <p className="text-[15px] sm:text-base text-[#334155] leading-[1.75]">
-              En el <strong>Colegio Fielding Bolivia</strong> acompañamos el desarrollo integral desde{' '}
+              En el <strong>Colegio Fielding Bolivia</strong> acompañamos a cada estudiante desde{' '}
               <strong>Nivel Inicial (1ra y 2da Sección)</strong>, pasando por{' '}
-              <strong>Nivel Primario</strong> hasta <strong>Nivel Secundario</strong>. Nuestro enfoque
-              pedagógico integra metodologías STEAM, conciencia ambiental, enseñanza transversal del
-              idioma inglés por niveles MCER y acompañamiento cercano junto a nuestras familias.
+              <strong>Nivel Primario</strong> hasta <strong>Nivel Secundario</strong>. Combinamos
+              proyectos STEAM, cuidado ambiental e inglés progresivo por niveles MCER con trato
+              cercano a las familias.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -131,7 +129,7 @@ const CLUB_ICONS: Record<
         </div>
       </div>
 
-      {/* Part 1.25: 4 Complete Educational Levels — Inicial (1ra y 2da Sección), Primaria y Secundaria */}
+      {/* Part 1.25: 4 Complete Educational Levels: Inicial (1ra y 2da Sección), Primaria y Secundaria */}
       <div
         id="niveles-educativos"
         className="scroll-mt-24 max-w-[1440px] mx-auto px-6 sm:px-10 lg:pl-20 xl:pl-24 lg:pr-14 pb-16 lg:pb-20"
@@ -142,12 +140,12 @@ const CLUB_ICONS: Record<
               OFERTA EDUCATIVA COMPLETA • GESTIÓN 2027
             </p>
             <h3 className="mt-2 font-heading text-2xl sm:text-3xl lg:text-[36px] font-semibold tracking-[-0.015em] text-[#0f172a]">
-              Cuatro Niveles de <span className="text-[#266b31]">Excelencia Formativa</span>
+              Cuatro niveles para <span className="text-[#266b31]">cada etapa escolar</span>
             </h3>
           </div>
           <p className="text-sm text-[#334155] max-w-xl leading-relaxed">
-            Acompañamos cada etapa escolar con grupos cercanos, metodología activa STEAM e inglés
-            progresivo en nuestra sede de <strong>{INSTITUTION_INFO.address}</strong>.
+            Acompañamos cada grado con grupos manejables, proyectos STEAM e inglés progresivo en
+            nuestra sede de <strong>{INSTITUTION_INFO.address}</strong>.
           </p>
         </div>
 
@@ -211,7 +209,7 @@ const CLUB_ICONS: Record<
         </div>
       </div>
 
-      {/* Part 1.5: Rescued Institutional Dossier — Enfoque Educativo, Valores y Clubes */}
+      {/* Part 1.5: Institutional Dossier: Enfoque Educativo, Valores y Clubes */}
       <div
         id="enfoque-educativo"
         className="scroll-mt-24 max-w-[1440px] mx-auto px-6 sm:px-10 lg:pl-20 xl:pl-24 lg:pr-14 pb-16 lg:pb-20"

@@ -76,10 +76,10 @@ export const INSTITUTION_INFO = {
   mapsUrl: GOOGLE_MAPS_URL,
   email: 'colegiofielding@gmail.com',
   supportEmail: 'colegiofielding@gmail.com',
-  hours: 'Lunes – Viernes: 8:00 a 13:00',
+  hours: 'Lunes a Viernes de 8:00 a 13:00',
   motto: 'Una Educación para la Vida',
   anniversaryLabel: '6 AÑOS',
-  anniversarySub: '2020 – 2026',
+  anniversarySub: '2020 a 2026',
   copyrightYear: 2026,
   levels: 'Nivel Inicial (1ra y 2da Sección), Primaria y Secundaria',
   academicYear: 'Gestión 2027',
@@ -116,9 +116,9 @@ export const COURSE_OPTION_GROUPS_2027: readonly CourseOptionGroup[] = [
 
 export const MISSION_VISION_VALUES = {
   mission:
-    'Una institución educativa que brinda educación de calidad, referente en la educación ambiental, enseñanza del idioma inglés y formación por competencias, con una comunidad educativa de excelencia generadora de espacios de aprendizaje significativos e innovadores para contribuir al desarrollo de la sociedad.',
+    'Brindar educación de calidad con enfoque ambiental, enseñanza del inglés y formación por competencias, creando espacios de aprendizaje útiles e innovadores que aporten a la comunidad.',
   vision:
-    'Formar bachilleres hombres y mujeres de excelencia integral, con altos estándares de formación académica y proyección profesional para la vida, conscientes del cuidado ambiental, bilingües y con fuertes competencias en lenguaje, matemáticas y aplicación tecnológica.',
+    'Formar bachilleres con sólida preparación académica y proyección para la vida, conscientes del cuidado ambiental y con dominio en inglés, lenguaje, matemáticas y tecnología.',
   values: [
     'Conciencia ambiental',
     'Compromiso con la excelencia',
@@ -129,28 +129,28 @@ export const MISSION_VISION_VALUES = {
 };
 
 export const EDUCATIONAL_APPROACH_SUMMARY =
-  'En el Colegio Fielding Bolivia adoptamos un enfoque educativo integral desde Nivel Inicial (1ra y 2da Sección) hasta Secundaria. Implementamos metodologías STEAM que fomentan el pensamiento crítico, la creatividad, el cuidado ambiental y la resolución de problemas reales.';
+  'Trabajamos desde Nivel Inicial (1ra y 2da Sección) hasta Secundaria con metodologías STEAM. Los estudiantes aprenden resolviendo proyectos reales y cuidando el entorno.';
 
 export const EDUCATIONAL_APPROACH: readonly EducationalPillar[] = [
   {
     id: 'abp',
     title: 'Aprendizaje Basado en Proyectos',
     description:
-      'Los estudiantes conectan teoría y práctica mediante proyectos interdisciplinarios STEAM, ferias científicas y retos del mundo real.',
+      'Cada curso aplica lo aprendido en ferias científicas, talleres STEAM y proyectos prácticos vinculados a su entorno.',
     icon: 'projects',
   },
   {
     id: 'habilidades-socioemocionales',
-    title: 'Desarrollo de Habilidades Sociales y Emocionales',
+    title: 'Habilidades Sociales y Emocionales',
     description:
-      'Fomentamos empatía, liderazgo solidario, trabajo en equipo, autonomía y gestión emocional desde 1ra Sección de Inicial hasta 6° de Secundaria.',
+      'Fomentamos el respeto, el trabajo en equipo y la autonomía desde 1ra Sección de Inicial hasta 6° de Secundaria.',
     icon: 'social',
   },
   {
     id: 'innovacion-tecnologica',
-    title: 'Innovación Tecnológica y Herramientas Digitales',
+    title: 'Tecnología y Herramientas Digitales',
     description:
-      'Integramos computación, robótica educativa y herramientas digitales interactivas para fortalecer el aprendizaje en aula.',
+      'Integramos computación y robótica educativa en el trabajo diario de aula.',
     icon: 'tech',
   },
 ] as const;
@@ -161,7 +161,7 @@ export const EXTRACURRICULAR_CLUBS: readonly ExtracurricularClub[] = [
     name: 'Club de Computación',
     category: 'Tecnología',
     description:
-      'Desarrolla habilidades en programación, lógica digital y herramientas tecnológicas preparando a los estudiantes para el futuro.',
+      'Prácticas de programación, lógica digital y herramientas informáticas aplicadas al estudio diario.',
     icon: 'code',
   },
   {
@@ -169,7 +169,7 @@ export const EXTRACURRICULAR_CLUBS: readonly ExtracurricularClub[] = [
     name: 'Club de Inglés',
     category: 'Idiomas MCER',
     description:
-      'Refuerza la fluidez oral y las competencias lingüísticas con estándares internacionales del Marco Común Europeo (A1–C1).',
+      'Práctica oral y comprensión del inglés según los niveles del Marco Común Europeo (A1 a C1).',
     icon: 'language',
   },
   {
@@ -177,7 +177,7 @@ export const EXTRACURRICULAR_CLUBS: readonly ExtracurricularClub[] = [
     name: 'Club de Robótica',
     category: 'STEAM',
     description:
-      'Potencia la creatividad, la electrónica y la resolución de problemas mediante prototipos y torneos como MSTRONIC 2026.',
+      'Diseño de circuitos y prototipos para ferias internas y torneos como MSTRONIC 2026.',
     icon: 'robotics',
   },
   {
@@ -185,7 +185,7 @@ export const EXTRACURRICULAR_CLUBS: readonly ExtracurricularClub[] = [
     name: 'Brigada Ecológica',
     category: 'Sostenibilidad',
     description:
-      'Promueve la conciencia ambiental, la reforestación, visitas al Biocentro CEFIR VERA y emprendimientos en Recicla Emprende.',
+      'Campañas de reforestación, visitas al Biocentro CEFIR VERA y proyectos de reutilización en Recicla Emprende.',
     icon: 'eco',
   },
   {
@@ -193,7 +193,7 @@ export const EXTRACURRICULAR_CLUBS: readonly ExtracurricularClub[] = [
     name: 'Deportes, Oratoria y Arte',
     category: 'Formación Integral',
     description:
-      'Teatro escolar en inglés (Fielding’s Oscar), exposiciones de arte, música de cámara, oratoria Final Speech y vida deportiva.',
+      "Obras de teatro en inglés (Fielding's Oscar), pintura, música de cámara, oratoria Final Speech y deporte escolar.",
     icon: 'sports',
   },
 ] as const;
@@ -204,20 +204,20 @@ export const ADMISSION_TRACKS_2027: readonly AdmissionTrack[] = [
     label: 'ALUMNO REGULAR (Continuidad 2027)',
     badge: 'Confirmación 2027',
     summary:
-      'Estudiantes actualmente inscritos en el Colegio Fielding Bolivia que confirman su continuidad para la Gestión 2027.',
+      'Para estudiantes ya inscritos en el Colegio Fielding Bolivia que continúan en la Gestión 2027.',
     steps: [
       {
         stepNumber: 1,
         title: 'Confirmación de Continuidad 2027',
         description:
-          'Completa el Formulario Gestión 2027 en línea en la pestaña "Continuidad 2027" y envíalo directamente al WhatsApp administrativo (+591 72893007).',
+          'Llena la pestaña "Continuidad 2027" del Formulario Gestión 2027 y envíala por WhatsApp a Administración (+591 72893007).',
         icon: 'form',
       },
       {
         stepNumber: 2,
         title: 'Ratificación en Secretaría',
         description:
-          'Presenta el formulario firmado o confirma presencialmente en Secretaría (Calle Arenales #210, Lun–Vie 8:00 a 13:00) para asegurar tu vacante 2027.',
+          'Presenta el formulario firmado o confirma en Secretaría (Calle Arenales #210, Lunes a Viernes de 8:00 a 13:00) para asegurar la vacante 2027.',
         icon: 'payment',
       },
     ],
@@ -227,21 +227,21 @@ export const ADMISSION_TRACKS_2027: readonly AdmissionTrack[] = [
     label: 'ALUMNO NUEVO',
     badge: '4 Pasos • Gestión 2027',
     summary:
-      'Estudiantes que ingresan por primera vez a Nivel Inicial (1ra o 2da Sección), Nivel Primario o Nivel Secundario.',
+      'Para estudiantes que ingresan por primera vez a Nivel Inicial (1ra o 2da Sección), Nivel Primario o Nivel Secundario.',
     steps: [
       {
         stepNumber: 1,
         title: 'Preinscripción 2027 por WhatsApp',
         description:
-          'Completa la pestaña "Preinscripción 2027" del Formulario Gestión 2027 con los datos del estudiante y envíala directo a Administración.',
+          'Completa la pestaña "Preinscripción 2027" del Formulario Gestión 2027 y envíala directo a Administración.',
         icon: 'form',
       },
       {
         stepNumber: 2,
         title: 'Entrega de documentos',
-        description: 'Presentar en Secretaría (Calle Arenales #210, Sucre) la documentación oficial:',
+        description: 'Presentar en Secretaría (Calle Arenales #210, Sucre) los documentos requeridos:',
         documents: [
-          'Libreta Original del curso anterior (para 2da Sección / Primaria / Secundaria)',
+          'Libreta Original del curso anterior (para 2da Sección, Primaria o Secundaria)',
           'Certificado de Nacimiento original',
           'Fotocopia del CI del estudiante',
           'Fotocopia del CI de los padres o tutores',
@@ -253,14 +253,14 @@ export const ADMISSION_TRACKS_2027: readonly AdmissionTrack[] = [
         stepNumber: 3,
         title: 'Reserva de cupo y mensualidad',
         description:
-          'Completa el registro correspondiente presentando el comprobante en Administración.',
+          'Realiza el registro administrativo presentando el comprobante en Secretaría.',
         icon: 'payment',
       },
       {
         stepNumber: 4,
         title: 'Entrevista familiar',
         description:
-          'Reunión de bienvenida con los padres de familia junto a Dirección General y coordinación pedagógica.',
+          'Reunión de bienvenida entre padres de familia, Dirección General y coordinación pedagógica.',
         icon: 'interview',
       },
     ],
@@ -270,19 +270,19 @@ export const ADMISSION_TRACKS_2027: readonly AdmissionTrack[] = [
     label: 'ALUMNO TRASLADO',
     badge: 'Transferencia RUDE',
     summary:
-      'Estudiantes provenientes de otra unidad educativa que continúan su formación académica en Colegio Fielding Bolivia.',
+      'Para estudiantes que llegan de otra unidad educativa y continúan sus estudios en Colegio Fielding Bolivia.',
     steps: [
       {
         stepNumber: 1,
         title: 'Solicitud de Preinscripción 2027',
         description:
-          'Enviar el Formulario Gestión 2027 en modalidad "Preinscripción / Traslado" indicando el nivel y colegio de procedencia.',
+          'Envía el Formulario Gestión 2027 en modalidad "Preinscripción / Traslado" anotando el curso y colegio de procedencia.',
         icon: 'form',
       },
       {
         stepNumber: 2,
         title: 'Documentos de traslado',
-        description: 'Entregar en Calle Arenales #210 la carpeta completa para validación de código RUDE:',
+        description: 'Entrega en Calle Arenales #210 la carpeta completa para validar el código RUDE:',
         documents: [
           'Libreta Original del curso anterior',
           'Certificado de Nacimiento original',
@@ -296,14 +296,14 @@ export const ADMISSION_TRACKS_2027: readonly AdmissionTrack[] = [
         stepNumber: 3,
         title: 'Confirmación administrativa',
         description:
-          'Registrar la reserva de plaza presentando el comprobante correspondiente en Secretaría.',
+          'Registra la reserva de cupo presentando el comprobante correspondiente en Secretaría.',
         icon: 'payment',
       },
       {
         stepNumber: 4,
         title: 'Entrevista y ubicación MCER',
         description:
-          'Entrevista personal con padres y valoración diagnóstica amigable del nivel de inglés.',
+          'Entrevista personal con los padres y una evaluación diagnóstica sencilla del nivel de inglés.',
         icon: 'interview',
       },
     ],
@@ -330,7 +330,7 @@ export const MEDIA_ASSETS: Record<string, MediaAssetRef> = {
     origin: 'vector-svg',
   },
 
-  /* Hero & Community Highlights — 100% Real Gestión 2026 Photographs */
+  /* Hero & Community Highlights: Real Gestión 2026 Photographs */
   clausuraComunidad: {
     id: 'clausura-comunidad',
     src: './images/events-2026/acto-clausura-2026/acto-clausura-comunidad.jpg',
@@ -365,7 +365,7 @@ export const MEDIA_ASSETS: Record<string, MediaAssetRef> = {
     id: 'fieldings-oscar-elenco',
     src: './images/events-2026/fieldings-oscar-2026/fieldings-oscar-elenco.jpg',
     refPath: 'public/images/events-2026/fieldings-oscar-2026/fieldings-oscar-elenco.jpg',
-    alt: 'Elenco estudiantil sobre el escenario teatral durante la gala Fielding’s Oscar 2026 en Sucre',
+    alt: "Elenco estudiantil sobre el escenario teatral durante Fielding's Oscar 2026 en Sucre",
     category: 'hero',
     aspectRatio: '4:3',
     origin: 'real-2026',
@@ -434,7 +434,7 @@ export const MEDIA_ASSETS: Record<string, MediaAssetRef> = {
     objectPosition: 'center 25%',
   },
 
-  /* 4 Educational Levels — Including Real Photos of Young Inicial Kids */
+  /* 4 Educational Levels: Real Photos Including Young Inicial Kids */
   nivelInicialPrimera: {
     id: 'nivel-inicial-primera',
     src: './images/events-2026/feria-lenguaje-2026/feria-lenguaje-inicial-oratoria.jpg',
@@ -521,7 +521,7 @@ export const MEDIA_ASSETS: Record<string, MediaAssetRef> = {
     id: 'fieldings-oscar-escenario',
     src: './images/events-2026/fieldings-oscar-2026/fieldings-oscar-escenario.jpg',
     refPath: 'public/images/events-2026/fieldings-oscar-2026/fieldings-oscar-escenario.jpg',
-    alt: 'Presentación escénica y dramatización en inglés durante Fielding’s Oscar 2026',
+    alt: "Presentación escénica en inglés durante Fielding's Oscar 2026",
     category: 'news',
     aspectRatio: '4:3',
     origin: 'real-2026',
@@ -607,7 +607,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     title: 'COLEGIO FIELDING BOLIVIA',
     motto: 'Una Educación para la Vida',
     subtitle:
-      'Formación integral desde Nivel Inicial (1ra y 2da Sección) hasta Secundaria con enfoque STEAM, conciencia ambiental e inglés MCER.',
+      'Formación escolar desde Nivel Inicial (1ra y 2da Sección) hasta Secundaria con proyectos STEAM, educación ambiental e inglés por niveles MCER.',
     ctaLabel: 'CONTÁCTANOS',
     ctaAction: 'whatsapp',
     media: MEDIA_ASSETS.clausuraComunidad,
@@ -616,9 +616,9 @@ export const HERO_SLIDES: HeroSlide[] = [
     id: 'slide-2',
     indexNumber: 2,
     eyebrow: 'COLEGIO FIELDING BOLIVIA • CALLE ARENALES #210, SUCRE',
-    title: '6 AÑOS FORMANDO PARA LA VIDA',
+    title: '6 AÑOS EN SUCRE',
     subtitle:
-      'Identidad institucional, cultura cívica y acompañamiento cercano junto a nuestras familias en el corazón de Sucre.',
+      'Seis gestiones escolares trabajando junto a las familias en Calle Arenales #210.',
     ctaLabel: 'VIDA INSTITUCIONAL',
     ctaAction: 'life',
     media: MEDIA_ASSETS.desfileAbanderados,
@@ -627,9 +627,9 @@ export const HERO_SLIDES: HeroSlide[] = [
     id: 'slide-3',
     indexNumber: 3,
     eyebrow: 'METODOLOGÍA STEAM, ROBÓTICA Y OLIMPIADAS FICAM 2026',
-    title: 'INNOVACIÓN Y ROBÓTICA',
+    title: 'ROBÓTICA Y CIENCIAS',
     subtitle:
-      'Feria de Robótica 2026, Torneo MSTRONIC y Olimpiadas Científicas FICAM potenciando el talento científico de nuestros estudiantes.',
+      'En la Feria de Robótica 2026, el Torneo MSTRONIC y las Olimpiadas FICAM, los estudiantes aplican electrónica, programación y física.',
     ctaLabel: 'VER EVENTOS 2026',
     ctaAction: 'news',
     media: MEDIA_ASSETS.feriaRoboticaPrototipos,
@@ -640,7 +640,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     eyebrow: 'CONTINUIDAD Y PREINSCRIPCIÓN • GESTIÓN 2027',
     title: 'ADMISIONES GESTIÓN 2027',
     subtitle:
-      'Confirma la continuidad o solicita preinscripción para Inicial (1ra y 2da Sección), Primaria y Secundaria en minutos.',
+      'Registra la continuidad o solicita preinscripción para Inicial (1ra y 2da Sección), Primaria o Secundaria.',
     ctaLabel: 'FORMULARIO 2027',
     ctaAction: 'admissions',
     media: MEDIA_ASSETS.fieldingsOscarElenco,
@@ -651,9 +651,9 @@ export const PILLAR_CARDS: PillarCard[] = [
   {
     id: 'pillar-nosotros',
     category: 'NOSOTROS',
-    leadText: 'Una Historia de',
-    featuredTitle: 'EXCELENCIA',
-    description: 'Misión, visión, valores ambientales y seis años formando líderes en Sucre.',
+    leadText: 'Seis años en Sucre',
+    featuredTitle: 'TRAYECTORIA',
+    description: 'Misión, visión, educación ambiental y trabajo diario en aula.',
     targetSectionId: 'sobre-nosotros',
     actionType: 'scroll',
     media: MEDIA_ASSETS.actoCentralReconocimiento,
@@ -661,9 +661,9 @@ export const PILLAR_CARDS: PillarCard[] = [
   {
     id: 'pillar-academica',
     category: 'PROPUESTA ACADÉMICA',
-    leadText: 'Cuatro Etapas y',
+    leadText: 'Inicial a Secundaria',
     featuredTitle: 'NIVELES 2027',
-    description: 'Nivel Inicial (1ra y 2da Sección), Primaria, Secundaria, enfoque STEAM e Inglés MCER.',
+    description: 'Nivel Inicial (1ra y 2da Sección), Primaria, Secundaria, STEAM e inglés MCER.',
     targetSectionId: 'niveles-educativos',
     actionType: 'scroll',
     media: MEDIA_ASSETS.nivelInicialPrimera,
@@ -671,9 +671,9 @@ export const PILLAR_CARDS: PillarCard[] = [
   {
     id: 'pillar-admisiones',
     category: 'ADMISIONES 2027',
-    leadText: 'Formulario Online',
+    leadText: 'Registro directo',
     featuredTitle: 'GESTIÓN 2027',
-    description: 'Continuidad y Preinscripción 2027 con envío directo al WhatsApp administrativo.',
+    description: 'Continuidad y Preinscripción 2027 por WhatsApp con Secretaría.',
     targetSectionId: 'formulario-gestion-2027',
     actionType: 'scroll',
     media: MEDIA_ASSETS.gobiernoEstudiantilPosesion,
@@ -681,9 +681,9 @@ export const PILLAR_CARDS: PillarCard[] = [
   {
     id: 'pillar-noticias',
     category: 'GESTIÓN 2026',
-    leadText: 'Comunidad en',
+    leadText: 'Actividades reales',
     featuredTitle: 'EVENTOS',
-    description: 'VI Aniversario, FICAM 2026, Robótica MSTRONIC, Recicla Emprende y Fielding’s Oscar.',
+    description: "VI Aniversario, FICAM 2026, Robótica MSTRONIC, Recicla Emprende y Fielding's Oscar.",
     targetSectionId: 'noticias-eventos',
     actionType: 'scroll',
     media: MEDIA_ASSETS.olimpiadasFicamMedallistas,
@@ -695,14 +695,14 @@ export const ACADEMIC_LEVELS: readonly AcademicLevel[] = [
     id: 'inicial-1',
     order: '01',
     stageLabel: 'ETAPA INICIAL • PRIMERA INFANCIA',
-    title: 'Nivel Inicial — 1ra Sección',
-    subtitle: 'Estimulación y Descubrimiento',
+    title: 'Nivel Inicial (1ra Sección)',
+    subtitle: 'Estimulación y juego creativo',
     description:
-      'Estimulación temprana, juego creativo, iniciación bilingüe y desarrollo socioemocional en un ambiente seguro y afectivo.',
+      'Estimulación temprana, juego creativo, primer contacto con el inglés y convivencia grupal en un ambiente cuidado.',
     highlights: [
       'Estimulación temprana y psicomotricidad',
       'Juego creativo e iniciación bilingüe en inglés',
-      'Acompañamiento cercano y desarrollo socioemocional',
+      'Atención cercana y hábitos socioemocionales',
     ],
     media: MEDIA_ASSETS.nivelInicialPrimera,
   },
@@ -710,14 +710,14 @@ export const ACADEMIC_LEVELS: readonly AcademicLevel[] = [
     id: 'inicial-2',
     order: '02',
     stageLabel: 'ETAPA INICIAL • TRANSICIÓN ESCOLAR',
-    title: 'Nivel Inicial — 2da Sección',
-    subtitle: 'Aprestamiento y Autonomía',
+    title: 'Nivel Inicial (2da Sección)',
+    subtitle: 'Aprestamiento y autonomía',
     description:
-      'Aprestamiento integral, lectoescritura inicial, pensamiento lógico, inglés lúdico y autonomía para una transición feliz a Primaria.',
+      'Aprestamiento escolar, lectoescritura inicial, pensamiento lógico e inglés lúdico para preparar el paso a Primaria.',
     highlights: [
-      'Lectoescritura inicial y pensamiento lógico',
-      'Inglés lúdico integrado en rutinas diarias',
-      'Hábitos de convivencia, autonomía y creatividad',
+      'Lectoescritura inicial y razonamiento lógico',
+      'Inglés lúdico en rutinas diarias',
+      'Autonomía y hábitos de convivencia',
     ],
     media: MEDIA_ASSETS.nivelInicialSegunda,
   },
@@ -726,11 +726,11 @@ export const ACADEMIC_LEVELS: readonly AcademicLevel[] = [
     order: '03',
     stageLabel: 'EDUCACIÓN REGULAR • 6 GRADOS',
     title: 'Nivel Primario',
-    subtitle: 'Primaria Comunitaria Vocacional · 1° a 6° de Primaria',
+    subtitle: 'Primaria Comunitaria Vocacional (1° a 6° de Primaria)',
     description:
-      'Aprendizaje Basado en Proyectos (STEAM), ferias de matemáticas y lenguaje, robótica educativa y conciencia ambiental.',
+      'Trabajo por proyectos STEAM, ferias de matemáticas y lenguaje, robótica y actividades de educación ambiental.',
     highlights: [
-      'Currículo oficial SEP / SIGED enriquecido con STEAM',
+      'Currículo oficial SEP y SIGED con proyectos STEAM',
       'Ferias de Lenguaje, Matemáticas y Recicla Emprende',
       'Acompañamiento pedagógico cercano junto a las familias',
     ],
@@ -741,13 +741,13 @@ export const ACADEMIC_LEVELS: readonly AcademicLevel[] = [
     order: '04',
     stageLabel: 'FORMACIÓN BACHILLER • 6 GRADOS',
     title: 'Nivel Secundario',
-    subtitle: 'Secundaria Comunitaria Productiva · 1° a 6° de Secundaria y formación bilingüe MCER A1–C1',
+    subtitle: 'Secundaria Comunitaria Productiva (1° a 6° de Secundaria) e inglés MCER A1 a C1',
     description:
       'Preparación preuniversitaria, Olimpiadas Científicas FICAM, robótica competitiva, oratoria Final Speech e inglés por niveles MCER.',
     highlights: [
       'Inglés progresivo por niveles MCER (A1 a C1)',
       'Olimpiadas FICAM, Torneo MSTRONIC y Gobierno Estudiantil',
-      'Proyecto de vida y liderazgo ético para la sociedad',
+      'Orientación para proyectos de vida y estudio superior',
     ],
     media: MEDIA_ASSETS.nivelSecundarioFoto,
   },
@@ -759,9 +759,9 @@ export const INSTITUTIONAL_CAROUSEL_SLIDES: InstitutionalCarouselSlide[] = [
     eventLabel: 'Acto Central VI Aniversario',
     category: 'INSTITUCIONAL • 2026',
     dateLabel: 'Gestión 2026',
-    title: 'Celebración del VI Aniversario Fielding',
+    title: 'Acto Central del VI Aniversario',
     caption:
-      'Seis años consolidando en Sucre una comunidad educativa comprometida con la excelencia académica, el respeto y el cuidado ambiental.',
+      'Estudiantes, docentes y familias se reunieron en Sucre para conmemorar seis años de actividad escolar y educación ambiental.',
     media: MEDIA_ASSETS.actoCentralReconocimiento,
   },
   {
@@ -769,19 +769,19 @@ export const INSTITUTIONAL_CAROUSEL_SLIDES: InstitutionalCarouselSlide[] = [
     eventLabel: 'Desfile VI Aniversario',
     category: 'CULTURA CÍVICA • 2026',
     dateLabel: 'Gestión 2026',
-    title: 'Orgullo Fielding en las calles de Sucre',
+    title: 'Desfile institucional por Sucre',
     caption:
-      'Abanderados, bandas escolares y estudiantes de todos los niveles desfilaron con gallardía celebrando nuestro sexto aniversario institucional.',
+      'Abanderados, banda escolar y delegaciones de todos los niveles recorrieron la ciudad por el sexto aniversario del colegio.',
     media: MEDIA_ASSETS.desfileAbanderados,
   },
   {
     id: 'life-3',
     eventLabel: 'Feria de Robótica 2026',
-    category: 'STEAM & TECNOLOGÍA • 2026',
+    category: 'STEAM Y TECNOLOGÍA • 2026',
     dateLabel: 'Gestión 2026',
-    title: 'Innovación y prototipos en acción',
+    title: 'Prototipos escolares en prueba',
     caption:
-      'Estudiantes diseñan, ensamblan y programan sistemas robóticos aplicando electrónica, lógica y trabajo en equipo.',
+      'Los estudiantes armaron y programaron robots funcionales aplicando conceptos básicos de electrónica y mecánica.',
     media: MEDIA_ASSETS.feriaRoboticaPrototipos,
   },
   {
@@ -789,39 +789,39 @@ export const INSTITUTIONAL_CAROUSEL_SLIDES: InstitutionalCarouselSlide[] = [
     eventLabel: 'Primer Torneo MSTRONIC 2026',
     category: 'ROBÓTICA COMPETITIVA • 2026',
     dateLabel: 'Gestión 2026',
-    title: 'Talento Fielding en torneos intercolegiales',
+    title: 'Participación en el Torneo MSTRONIC',
     caption:
-      'Nuestra delegación demostró destreza técnica y espíritu colaborativo frente a equipos de todo Chuquisaca.',
+      'El equipo del colegio compitió frente a delegaciones estudiantiles de Chuquisaca con sus robots programados.',
     media: MEDIA_ASSETS.torneoMstronicDelegacion,
   },
   {
     id: 'life-5',
     eventLabel: 'Olimpiadas Científicas FICAM 2026',
-    category: 'EXCELENCIA CIENTÍFICA • 2026',
+    category: 'CIENCIAS EXACTAS • 2026',
     dateLabel: 'Gestión 2026',
-    title: 'Medallas y diplomas en ciencias exactas',
+    title: 'Diplomas y medallas en FICAM 2026',
     caption:
-      'Jóvenes representantes de Secundaria fueron premiados por su alto desempeño en matemáticas, física y razonamiento científico.',
+      'Estudiantes de Secundaria recibieron medallas y certificados tras las pruebas de matemáticas y física.',
     media: MEDIA_ASSETS.olimpiadasFicamMedallistas,
   },
   {
     id: 'life-6',
-    eventLabel: 'Fielding’s Oscar 2026',
+    eventLabel: "Fielding's Oscar 2026",
     category: 'ARTE E INGLÉS • 2026',
     dateLabel: 'Gestión 2026',
-    title: 'Expresión teatral y dominio bilingüe en escena',
+    title: "Teatro en inglés en Fielding's Oscar 2026",
     caption:
-      'La gala Fielding’s Oscar 2026 reunió artes escénicas, vestuario y comunicación fluida en inglés frente a toda la familia escolar.',
+      'Cada curso preparó guiones, vestuario y escenas completas interpretadas en inglés frente a las familias.',
     media: MEDIA_ASSETS.fieldingsOscarElenco,
   },
   {
     id: 'life-7',
-    eventLabel: 'Feria de Lenguaje • Pequeños Lectores',
+    eventLabel: 'Feria de Lenguaje: Pequeños Lectores',
     category: 'INICIAL Y PRIMARIA • 2026',
     dateLabel: 'Gestión 2026',
     title: 'Pequeños Lectores, Grandes Saberes',
     caption:
-      'Los más pequeños comparten cuentos, lecturas creativas y expresión oral con entusiasmo y seguridad.',
+      'Niñas y niños de Inicial y primeros grados compartieron cuentos, lecturas y declamaciones ante sus familias.',
     media: MEDIA_ASSETS.feriaLenguajePequenosLectores,
   },
   {
@@ -829,19 +829,19 @@ export const INSTITUTIONAL_CAROUSEL_SLIDES: InstitutionalCarouselSlide[] = [
     eventLabel: 'Exposición de Arte 2026',
     category: 'ARTES PLÁSTICAS • 2026',
     dateLabel: 'Gestión 2026',
-    title: 'Creatividad, color y sensibilidad artística',
+    title: 'Pintura y cerámica estudiantil',
     caption:
-      'Muestra anual de pintura sobre caballete, cerámica y técnicas mixtas elaboradas durante todo el año escolar.',
+      'Muestra anual de lienzos sobre caballete y piezas de cerámica trabajadas durante las clases de arte.',
     media: MEDIA_ASSETS.exposicionArteCaballetes,
   },
   {
     id: 'life-9',
     eventLabel: 'Visita Biocentro Ecológico CEFIR VERA',
-    category: 'ECOLOGÍA Y ENTORNO • 2026',
+    category: 'ECOLOGÍA • 2026',
     dateLabel: 'Yotala • 2026',
-    title: 'Aprendizaje vivencial en contacto con la naturaleza',
+    title: 'Salida de campo al Biocentro CEFIR VERA',
     caption:
-      'La salida ecológica al Biocentro CEFIR VERA en Yotala fortaleció nuestro compromiso con la biodiversidad y sostenibilidad.',
+      'La visita a Yotala acercó a los estudiantes a prácticas agroecológicas y al cuidado de animales de granja.',
     media: MEDIA_ASSETS.biocentroYotalaGrupo,
   },
   {
@@ -849,9 +849,9 @@ export const INSTITUTIONAL_CAROUSEL_SLIDES: InstitutionalCarouselSlide[] = [
     eventLabel: 'Acto Clausura Gestión 2026',
     category: 'COMUNIDAD • 2026',
     dateLabel: 'Diciembre 2026',
-    title: 'Cierre de Gestión junto a nuestras familias',
+    title: 'Cierre de la Gestión 2026',
     caption:
-      'Música de cámara, reconocimientos y gratitud compartida rumbo a una nueva etapa en la Gestión 2027.',
+      'La clausura reunió música de cuerdas y reconocimientos escolares antes de iniciar la Gestión 2027.',
     media: MEDIA_ASSETS.clausuraOrquestaCuerdas,
   },
 ];
@@ -865,17 +865,17 @@ export const NEWS_EVENTS: NewsEventItem[] = [
     year: '2026',
     title: 'ACTO CENTRAL Y DESFILE VI ANIVERSARIO',
     excerpt:
-      'Celebramos seis años de historia educativa en Sucre con misa de acción de gracias, acto central y desfile institucional.',
+      'Estudiantes, docentes y familias celebraron seis años del colegio en Sucre con misa, acto central y desfile.',
     fullStory: [
-      'El Colegio Fielding Bolivia conmemoró su Sexto Aniversario (2020–2026) reuniendo a estudiantes desde Nivel Inicial hasta 6° de Secundaria, docentes y padres de familia en una emotiva semana de celebración.',
-      'Durante el Acto Central se entregaron reconocimientos a estudiantes y educadores destacados, culminando con el tradicional Desfile VI Aniversario por las calles de Sucre.',
-      'Cada año reafirmamos nuestro lema institucional: "¡Fielding, una educación para la vida!".',
+      'El Colegio Fielding Bolivia cumplió su Sexto Aniversario (2020 a 2026) con una semana de actividades junto a estudiantes de Inicial, Primaria y Secundaria.',
+      'Durante el Acto Central se entregaron reconocimientos a estudiantes y docentes, y luego la comunidad educativa participó en el Desfile VI Aniversario por Sucre.',
+      'La jornada cerró con el lema institucional: "¡Fielding, una educación para la vida!".',
     ],
     location: 'Colegio Fielding Bolivia • Calle Arenales #210, Sucre',
     highlights: [
       'Acto Central, Misa y Desfile oficial en Sucre',
       'Participación de Inicial, Primaria y Secundaria',
-      'Seis años formando con valores ambientales e inglés MCER',
+      'Seis años de enseñanza ambiental e inglés MCER',
     ],
     media: MEDIA_ASSETS.actoCentralReconocimiento,
   },
@@ -887,16 +887,16 @@ export const NEWS_EVENTS: NewsEventItem[] = [
     year: '2026',
     title: 'OLIMPIADAS CIENTÍFICAS FICAM 2026',
     excerpt:
-      'Nuestra delegación obtuvo medallas y diplomas de honor destacando en ciencias exactas y resolución analítica.',
+      'Estudiantes de Secundaria obtuvieron medallas y diplomas de honor en las Olimpiadas Científicas FICAM.',
     fullStory: [
-      'Estudiantes de nivel Secundaria representaron con excelencia al Colegio Fielding Bolivia en las Olimpiadas Científicas FICAM 2026, obteniendo reconocimientos en Matemáticas, Física y Pensamiento Científico.',
-      'Acompañados por el equipo docente titular, los olímpicos demostraron disciplina de estudio, rigor metodológico y pasión por la investigación.',
+      'La delegación de nivel Secundario representó al Colegio Fielding Bolivia en las Olimpiadas Científicas FICAM 2026, logrando premios en Matemáticas y Física.',
+      'Los participantes se prepararon junto a sus docentes titulares en sesiones dedicadas a la resolución de problemas y análisis científico.',
     ],
     location: 'Auditorio Científico • Sucre, Bolivia',
     highlights: [
       'Medallas y certificados de honor FICAM 2026',
-      'Preparación continua con mentoría docente STEAM',
-      'Orgullo académico de Nivel Secundario',
+      'Preparación guiada por docentes de ciencias',
+      'Participación de Nivel Secundario',
     ],
     media: MEDIA_ASSETS.olimpiadasFicamMedallistas,
   },
@@ -908,16 +908,16 @@ export const NEWS_EVENTS: NewsEventItem[] = [
     year: '2026',
     title: 'FERIA DE ROBÓTICA 2026 & TORNEO MSTRONIC',
     excerpt:
-      'Estudiantes presentaron prototipos electrónicos en nuestra feria anual y brillaron en el Primer Torneo de Robótica MSTRONIC 2026.',
+      'Los estudiantes exhibieron prototipos propios en la feria escolar y compitieron en el Primer Torneo MSTRONIC 2026.',
     fullStory: [
-      'La Feria de Robótica 2026 Fielding y la participación en el Primer Torneo de Robótica MSTRONIC 2026 consolidaron el protagonismo de nuestro Club de Robótica en Chuquisaca.',
-      'Con robots seguidores de línea, vehículos autónomos y programación de microcontroladores, los equipos demostraron creatividad y trabajo colaborativo en pruebas en vivo.',
+      'La Feria de Robótica 2026 y la participación en el Primer Torneo de Robótica MSTRONIC 2026 mostraron el trabajo práctico del Club de Robótica en Sucre.',
+      'Los equipos probaron seguidores de línea, vehículos autónomos y placas programables en circuitos cronometrados.',
     ],
-    location: 'Campus Fielding (Calle Arenales #210) & Sede MSTRONIC, Sucre',
+    location: 'Campus Fielding (Calle Arenales #210) y Sede MSTRONIC, Sucre',
     highlights: [
-      'Exposición de proyectos autónomos en Feria de Robótica 2026',
-      'Delegación oficial en Primer Torneo MSTRONIC 2026',
-      'Integración de electrónica, programación y física aplicada',
+      'Prototipos autónomos en la Feria de Robótica 2026',
+      'Delegación oficial en el Primer Torneo MSTRONIC 2026',
+      'Prácticas de electrónica, programación y física',
     ],
     media: MEDIA_ASSETS.feriaRoboticaPrototipos,
   },
@@ -929,16 +929,16 @@ export const NEWS_EVENTS: NewsEventItem[] = [
     year: '2026',
     title: 'RECICLA EMPRENDE 2026',
     excerpt:
-      'Innovación, conciencia ambiental y espíritu emprendedor en nuestra feria institucional de economía circular.',
+      'Estudiantes presentaron productos útiles elaborados con materiales recuperados en la jornada ambiental del colegio.',
     fullStory: [
-      'Reciclo / Recicla Emprende 2026 volvió a reunir a estudiantes, docentes y familias en torno al diseño de productos útiles elaborados con materiales recuperados.',
-      'La actividad fortaleció nuestra visión ambiental y demostró que el cuidado del planeta puede transformarse en creatividad emprendedora con impacto comunitario.',
+      'Recicla Emprende 2026 reunió a cursos, docentes y padres de familia alrededor de proyectos escolares basados en reutilización y economía circular.',
+      'Cada grupo expuso objetos funcionales y propuestas de emprendimiento elaboradas con material reciclado.',
     ],
     location: 'Colegio Fielding Bolivia • Calle Arenales #210, Sucre',
     highlights: [
-      'Proyectos de reutilización creativa y emprendimiento',
-      'Participación de toda la comunidad educativa',
-      'Cultura ambiental activa en el currículo STEAM',
+      'Objetos útiles creados con material reutilizado',
+      'Participación de familias y docentes',
+      'Educación ambiental integrada al trabajo STEAM',
     ],
     media: MEDIA_ASSETS.reciclaEmprendeStands,
   },
@@ -948,18 +948,18 @@ export const NEWS_EVENTS: NewsEventItem[] = [
     month: 'NOVIEMBRE',
     day: '18',
     year: '2026',
-    title: 'FIELDING’S OSCAR 2026',
+    title: "FIELDING'S OSCAR 2026",
     excerpt:
-      'Gala artística, teatro en inglés y producción escénica donde el talento y la fluidez bilingüe tomaron el escenario.',
+      'Los cursos montaron obras breves y presentaciones escénicas en inglés ante las familias en Sucre.',
     fullStory: [
-      'La esperada edición 2026 de Fielding’s Oscar transformó el escenario teatral en una verdadera fiesta de cine, actuación y expresión en idioma inglés.',
-      'Estudiantes escribieron guiones, ensayaron coreografías y defendieron personajes con pronunciación segura, consolidando la confianza comunicativa del programa MCER.',
+      "La edición 2026 de Fielding's Oscar reunió actuaciones, escenografía y diálogos en idioma inglés preparados por los propios estudiantes.",
+      'La actividad permitió practicar pronunciación, memoria y trabajo escénico dentro del programa transversal MCER.',
     ],
     location: 'Teatro Cultural • Sucre, Bolivia',
     highlights: [
       'Obras teatrales y premiación artística 2026',
-      'Práctica real del idioma inglés en escenario',
-      'Trabajo colaborativo de artes y música',
+      'Práctica oral del inglés sobre escenario',
+      'Producción colectiva de vestuario y guiones',
     ],
     media: MEDIA_ASSETS.fieldingsOscarEscenario,
   },
@@ -971,16 +971,16 @@ export const NEWS_EVENTS: NewsEventItem[] = [
     year: '2026',
     title: 'FERIA DE LENGUAJE: PEQUEÑOS LECTORES, GRANDES SABERES',
     excerpt:
-      'Nuestros niños de Inicial y Primaria cautivaron con narración de cuentos, declamación y lectoescritura creativa.',
+      'Niñas y niños de Inicial y Primaria presentaron cuentos, afiches y lecturas frente al público.',
     fullStory: [
-      'Bajo el lema "Pequeños Lectores, Grandes Saberes", niñas y niños de Nivel Inicial y primeros grados de Primaria compartieron narraciones orales, afiches y lecturas comentadas.',
-      'Estas experiencias fortalecen desde temprana edad el amor por los libros, el vocabulario expresivo y la seguridad al hablar frente al público.',
+      'En la feria "Pequeños Lectores, Grandes Saberes", estudiantes de Inicial y primeros grados de Primaria contaron historias y leyeron textos preparados en aula.',
+      'Estas presentaciones ayudan a ampliar el vocabulario y a ganar seguridad al hablar delante de otras personas.',
     ],
     location: 'Patio Infantil • Calle Arenales #210, Sucre',
     highlights: [
-      'Participación destacada de Nivel Inicial y Primaria',
-      'Fomento de lectura comprensiva y expresión oral',
-      'Medallas de estímulo a cada pequeño lector',
+      'Participación de Nivel Inicial y Primaria',
+      'Lectura en voz alta y narración de cuentos',
+      'Medallas de reconocimiento para cada participante',
     ],
     media: MEDIA_ASSETS.feriaLenguajePequenosLectores,
   },
@@ -992,16 +992,16 @@ export const NEWS_EVENTS: NewsEventItem[] = [
     year: '2026',
     title: 'VISITA BIOCENTRO ECOLÓGICO CEFIR VERA - YOTALA',
     excerpt:
-      'Jornada educativa al aire libre en Yotala para explorar ecosistemas, producción sostenible y respeto por los seres vivos.',
+      'Estudiantes recorrieron el biocentro en Yotala para conocer de cerca prácticas agroecológicas y animales de granja.',
     fullStory: [
-      'La comunidad estudiantil del Colegio Fielding Bolivia disfrutó de una enriquecedora salida pedagógica al Biocentro Ecológico CEFIR VERA en Yotala.',
-      'Nuestros estudiantes interactuaron con espacios agroecológicos y animales de granja, conectando los contenidos de Ciencias Naturales con la práctica ambiental vivencial.',
+      'Los cursos visitaron el Biocentro Ecológico CEFIR VERA en Yotala como parte de las salidas de Ciencias Naturales.',
+      'Durante el recorrido observaron cultivos locales, manejo del suelo y cuidado de animales en granja.',
     ],
     location: 'Biocentro Ecológico CEFIR VERA • Yotala, Chuquisaca',
     highlights: [
-      'Educación ambiental vivencial fuera del aula',
-      'Contacto respetuoso con flora, fauna y agroecología',
-      'Convivencia escolar en naturaleza',
+      'Práctica de Ciencias Naturales fuera del aula',
+      'Contacto directo con agroecología y granja educativa',
+      'Convivencia escolar al aire libre',
     ],
     media: MEDIA_ASSETS.biocentroYotalaGrupo,
   },
@@ -1013,15 +1013,15 @@ export const NEWS_EVENTS: NewsEventItem[] = [
     year: '2026',
     title: 'EXPOSICIÓN DE ARTE 2026',
     excerpt:
-      'Pintura sobre caballete, cerámica y expresión plástica exhibidas por nuestros jóvenes artistas Fielding.',
+      'Cuadros sobre caballete y piezas de cerámica creadas por los estudiantes se exhibieron para las familias.',
     fullStory: [
-      'La Exposición de Arte 2026 reunió decenas de lienzos, acuarelas y piezas artesanales creadas por estudiantes de nuestros distintos niveles educativos.',
-      'Cada obra reflejó observación estética, sensibilidad cultural y dominio técnico cultivado en los talleres artísticos del colegio.',
+      'La Exposición de Arte 2026 reunió pinturas, dibujos y trabajos en cerámica hechos a lo largo del año escolar en los distintos grados.',
+      'Padres y familiares visitaron la muestra para conocer de cerca el avance plástico de sus hijos.',
     ],
     location: 'Salón de Exposiciones • Calle Arenales #210, Sucre',
     highlights: [
       'Más de 50 obras en caballetes y cerámica',
-      'Desarrollo de sensibilidad estética y creatividad',
+      'Trabajos de distintos cursos del colegio',
       'Muestra abierta a padres y familiares',
     ],
     media: MEDIA_ASSETS.exposicionArteCaballetes,
@@ -1034,16 +1034,16 @@ export const NEWS_EVENTS: NewsEventItem[] = [
     year: '2026',
     title: 'FERIA GASTRONÓMICA SECUNDARIA FIELDING 2026',
     excerpt:
-      'Estudiantes de Secundaria compartieron culturas internacionales, danzas y gastronomía expositiva en inglés.',
+      'Estudiantes de Secundaria presentaron platos típicos de distintos países y danzas culturales exponiendo en inglés.',
     fullStory: [
-      'La Feria Gastronómica y Cultural de Secundaria celebró la diversidad cultural del mundo mediante stands temáticos, vestimentas típicas, danzas y presentaciones bilingües.',
-      'Las exposiciones en inglés consolidaron la aplicación práctica de nuestro programa transversal MCER (A1–C1).',
+      'En la Feria Gastronómica y Cultural de Secundaria, cada curso representó a un país con vestimenta tradicional, recetas y bailes.',
+      'Las exposiciones se realizaron en inglés como práctica directa del programa transversal MCER (A1 a C1).',
     ],
     location: 'Patio Cultural • Sucre, Bolivia',
     highlights: [
-      'Presentaciones culturales y gastronómicas bilingües',
+      'Exposiciones culturales y gastronómicas en inglés',
       'Danzas típicas internacionales en vivo',
-      'Evaluación por estándares MCER',
+      'Práctica evaluada por niveles MCER',
     ],
     media: MEDIA_ASSETS.feriaGastronomicaDanza,
   },
@@ -1055,16 +1055,16 @@ export const NEWS_EVENTS: NewsEventItem[] = [
     year: '2026',
     title: 'REFORESTACIÓN FIELDING 2026',
     excerpt:
-      'Nuestra Brigada Ambiental encabezó la plantación comunitaria de nuevos árboles reafirmando el sello ecológico escolar.',
+      'La Brigada Ambiental y docentes del colegio plantaron nuevos árboles en Sucre durante la jornada de reforestación.',
     fullStory: [
-      'Con pala en mano y entusiasmo solidario, estudiantes y docentes de la Brigada Ambiental protagonizaron la jornada Reforestación Fielding 2026.',
-      'Cada plantín sembrado simboliza nuestro compromiso concreto con el futuro verde de Sucre y la formación de ciudadanos ecológicamente responsables.',
+      'Integrantes de la Brigada Ambiental, estudiantes y profesores sembraron plantines en áreas verdes de Sucre durante Reforestación Fielding 2026.',
+      'La jornada buscó enseñar con hechos concretos el cuidado del suelo y del arbolado urbano.',
     ],
     location: 'Áreas Verdes • Sucre, Chuquisaca',
     highlights: [
-      'Acción directa de la Brigada Ambiental Fielding',
-      'Cultura ecológica y cuidado de áreas verdes',
-      'Participación activa de estudiantes y familias',
+      'Plantación organizada por la Brigada Ambiental Fielding',
+      'Cuidado de áreas verdes locales',
+      'Participación de estudiantes y familias',
     ],
     media: MEDIA_ASSETS.reforestacionBrigada,
   },
@@ -1076,16 +1076,16 @@ export const NEWS_EVENTS: NewsEventItem[] = [
     year: '2026',
     title: 'FERIA MATEMÁTICA FIELDING 2026',
     excerpt:
-      'Juegos lógicos, Math Kart y geometría aplicada acercaron el razonamiento matemático de forma lúdica a toda la comunidad.',
+      'Juegos de cálculo, Math Kart y retos de geometría mostraron aplicaciones prácticas de las matemáticas en Primaria.',
     fullStory: [
-      'Mediante dinámicas como Math Kart y desafíos geométricos inspirados en entornos digitales, nuestros estudiantes demostraron que las matemáticas se aprenden creando y jugando.',
-      'Padres e invitados recorrieron cada módulo resolviendo acertijos lógicos guiados por los propios alumnos.',
+      'Con estaciones como Math Kart y desafíos geométricos inspirados en entornos digitales, los estudiantes explicaron reglas matemáticas jugando.',
+      'Las familias recorrieron los puestos resolviendo acertijos preparados y guiados por los mismos alumnos.',
     ],
     location: 'Campus Fielding • Calle Arenales #210, Sucre',
     highlights: [
-      'Aprendizaje Basado en Proyectos matemáticos',
+      'Proyectos matemáticos creados en aula',
       'Juegos lógicos, geometría y cálculo mental',
-      'Seguridad expositiva desde Primaria',
+      'Presentaciones orales desde Primaria',
     ],
     media: MEDIA_ASSETS.nivelPrimarioFoto,
   },
@@ -1097,16 +1097,16 @@ export const NEWS_EVENTS: NewsEventItem[] = [
     year: '2026',
     title: 'ACTO DE CLAUSURA GESTIÓN 2026 & FINAL SPEECH',
     excerpt:
-      'Cerramos un año extraordinario con discursos en inglés, música de cuerdas y reconocimientos rumbo a la Gestión 2027.',
+      'Discursos en inglés, ensamble de cuerdas y entrega de diplomas cerraron la Gestión 2026 rumbo a las inscripciones 2027.',
     fullStory: [
-      'Con un emotivo Acto de Clausura Gestión 2026 y las presentaciones de oratoria bilingüe Final Speech, despedimos un año escolar lleno de logros científicos, artísticos y humanos.',
-      'Agradecemos a cada familia por su confianza y abrimos oficialmente las puertas de la Gestión 2027 en Nivel Inicial (1ra y 2da Sección), Primaria y Secundaria.',
+      'El Acto de Clausura Gestión 2026 reunió al ensamble de cuerdas, las presentaciones en inglés de Final Speech y la entrega de diplomas de cierre.',
+      'Con este acto damos paso al registro de Continuidad y Preinscripciones para la Gestión 2027 en Inicial (1ra y 2da Sección), Primaria y Secundaria.',
     ],
     location: 'Colegio Fielding Bolivia • Calle Arenales #210, Sucre',
     highlights: [
-      'Discursos bilingües de cierre Final Speech 2026',
-      'Ensamble de cuerdas y cuadros de honor',
-      'Apertura oficial de Continuidad y Preinscripciones 2027',
+      'Presentaciones orales en inglés Final Speech 2026',
+      'Ensamble de cuerdas y reconocimientos escolares',
+      'Apertura del Formulario Gestión 2027',
     ],
     media: MEDIA_ASSETS.clausuraOrquestaCuerdas,
   },
@@ -1118,12 +1118,12 @@ export const DOWNLOADABLE_GUIDE: DownloadableGuide = {
   titleStart: 'Cómo elegir el colegio',
   titleAccent: 'ideal',
   titleEnd: 'para tus hijos',
-  lead: 'Aspectos clave que toda familia debe considerar al proyectar su futuro educativo:',
+  lead: 'Puntos prácticos para comparar opciones escolares antes de inscribir:',
   bulletPoints: [
     'Oferta completa en Inicial (1ra y 2da Sección), Primaria y Secundaria',
-    'Enfoque STEAM, conciencia ambiental e inglés transversal MCER (A1–C1)',
+    'Proyectos STEAM, educación ambiental e inglés transversal MCER (A1 a C1)',
     'Acompañamiento pedagógico cercano y comunicación directa con las familias',
-    'Atención cercana en Calle Arenales #210, Sucre (+591 72893007)',
+    'Atención en Calle Arenales #210, Sucre (+591 72893007)',
   ],
   ctaLabel: 'DESCARGAR PDF',
   fileUrl: './docs/guia-familias-colegio-fielding-2027.pdf',

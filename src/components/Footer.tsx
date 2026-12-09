@@ -139,15 +139,15 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-16 pb-12">
           {/* Top Multi-Column Institutional Navigation & Official Links Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-white/15">
-            {/* Column 1: Mission & Heritage in Sucre */}
+            {/* Column 1: Heritage in Sucre */}
             <div className="sm:col-span-2 lg:col-span-3 lg:pr-6">
               <h3 className="font-heading text-[11px] font-bold uppercase tracking-[0.2em] text-[#d6a427]">
-                NUESTRA IDENTIDAD EN BOLIVIA
+                COLEGIO FIELDING EN SUCRE
               </h3>
               <p className="mt-4 text-xs sm:text-[13px] text-[#e8f3e9]/90 leading-[1.75]">
-                Desde {INSTITUTION_INFO.address}, formamos estudiantes íntegros desde Nivel Inicial
-                (1ra y 2da Sección) hasta Secundaria con conciencia ambiental, inglés MCER y
-                excelencia STEAM.
+                En {INSTITUTION_INFO.address} atendemos Nivel Inicial (1ra y 2da Sección),
+                Primaria y Secundaria con enseñanza ambiental, inglés MCER y trabajo por proyectos
+                STEAM.
               </p>
             </div>
 
@@ -361,7 +361,7 @@ export const Footer: React.FC<FooterProps> = ({
                   </a>
                 </div>
                 <iframe
-                  title="Ubicación Colegio Fielding Bolivia — Calle Arenales #210, Sucre"
+                  title="Ubicación Colegio Fielding Bolivia: Calle Arenales #210, Sucre"
                   src="https://maps.google.com/maps?q=Calle%20Arenales%20210%2C%20Sucre%2C%20Bolivia&t=&z=16&ie=UTF8&iwloc=&output=embed"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

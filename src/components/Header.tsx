@@ -100,7 +100,7 @@ export const Header: React.FC<HeaderProps> = ({
             if (menuOpen) onToggleMenu();
           }}
           className="inline-flex items-center gap-3 sm:gap-4 group focus-visible:outline-2"
-          aria-label="Inicio — Colegio Fielding Bolivia"
+          aria-label="Inicio de Colegio Fielding Bolivia"
         >
           <FieldingLogo
             variant="full"

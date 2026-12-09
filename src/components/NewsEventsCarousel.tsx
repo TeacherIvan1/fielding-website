@@ -59,9 +59,9 @@ export const NewsEventsCarousel: React.FC<NewsEventsCarouselProps> = ({
               Noticias y eventos <span className="text-[#266b31]">destacados</span>
             </h2>
             <p className="mt-6 text-[15px] text-[#334155] leading-[1.75]">
-              Desde nuestro VI Aniversario, Olimpiadas Científicas FICAM y Torneo de Robótica
-              MSTRONIC hasta Recicla Emprende, Fielding’s Oscar y salidas ecológicas al Biocentro
-              CEFIR VERA en Yotala.
+              Resumen fotográfico de las principales actividades escolares de la Gestión 2026:
+              VI Aniversario, Olimpiadas Científicas FICAM, Torneo MSTRONIC, Recicla Emprende,
+              Fielding's Oscar y la visita al Biocentro CEFIR VERA en Yotala.
             </p>
 
             <div className="mt-8">

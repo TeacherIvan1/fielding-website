@@ -123,7 +123,7 @@ export const AdmissionsSection: React.FC = () => {
         : `Preinscripción / Postulación 2027 (${preKind})`;
 
     const lines = [
-      'FORMULARIO GESTIÓN 2027 — COLEGIO FIELDING BOLIVIA',
+      'FORMULARIO GESTIÓN 2027: COLEGIO FIELDING BOLIVIA',
       'Unidad Educativa Fielding Bolivia · "¡Fielding, una educación para la vida!"',
       '',
       `Modalidad: ${modeLabel}`,
@@ -215,11 +215,11 @@ export const AdmissionsSection: React.FC = () => {
 
           <div className="lg:col-span-7 flex flex-col justify-between">
             <p className="text-[15px] sm:text-base text-[#334155] leading-[1.75] max-w-2xl">
-              En la <strong>Unidad Educativa Fielding Bolivia</strong> ofrecemos formación integral
-              en <strong>Nivel Inicial (1ra y 2da Sección)</strong>, <strong>Primaria</strong> y{' '}
-              <strong>Secundaria</strong>. Invitamos a nuestras familias regulares y nuevas a
-              completar el <strong>Formulario Gestión 2027</strong> o comunicarse directamente con
-              Administración en <strong>{INSTITUTION_INFO.address}</strong>.
+              La <strong>Unidad Educativa Fielding Bolivia</strong> atiende desde{' '}
+              <strong>Nivel Inicial (1ra y 2da Sección)</strong> hasta <strong>Primaria</strong> y{' '}
+              <strong>Secundaria</strong>. Las familias regulares y nuevas pueden completar el{' '}
+              <strong>Formulario Gestión 2027</strong> o escribir directamente a Secretaría en{' '}
+              <strong>{INSTITUTION_INFO.address}</strong>.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
@@ -386,7 +386,7 @@ export const AdmissionsSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Nuevo «Formulario Gestión 2027» conectado directo a WhatsApp (+591 72893007) */}
+          {/* Right Column: Formulario Gestión 2027 conectado directo a WhatsApp (+591 72893007) */}
           <div
             id="formulario-gestion-2027"
             className="lg:col-span-6 scroll-mt-28 bg-[#FAFAF0] border border-[#C8CDD2]/80 border-t-4 border-t-[#266b31] p-6 sm:p-8 shadow-[0_12px_36px_rgba(15,23,42,0.05)]"
@@ -400,7 +400,7 @@ export const AdmissionsSection: React.FC = () => {
                   Formulario Gestión 2027
                 </h3>
                 <p className="mt-1 font-script text-lg font-bold text-[#266b31]">
-                  “¡Fielding, una educación para la vida!”
+                  "¡Fielding, una educación para la vida!"
                 </p>
               </div>
               <div className="w-12 h-12 rounded-full bg-white border border-[#C8CDD2]/70 p-1.5 shrink-0 hidden sm:flex items-center justify-center">

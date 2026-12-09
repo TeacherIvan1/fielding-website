@@ -57,13 +57,13 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         title: 'Niveles Educativos: Inicial (1ra y 2da Sección), Primaria y Secundaria',
         category: 'Oferta 2027',
         snippet:
-          'Estimulación temprana en 1ra Sección, aprestamiento en 2da Sección, Primaria STEAM y Secundaria bilingüe MCER A1–C1.',
+          'Estimulación temprana en 1ra Sección, aprestamiento en 2da Sección, Primaria STEAM y Secundaria con inglés MCER A1 a C1.',
         targetId: '#niveles-educativos',
         action: 'scroll',
       },
       {
         id: 'sec-formulario',
-        title: 'Formulario Gestión 2027 — Continuidad y Preinscripción vía WhatsApp',
+        title: 'Formulario Gestión 2027: Continuidad y Preinscripción vía WhatsApp',
         category: 'Admisiones 2027',
         snippet:
           'Confirmación de Continuidad para estudiantes regulares y Preinscripción para alumnos nuevos o traslado (+591 72893007).',
@@ -81,7 +81,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
       },
       {
         id: 'sec-about',
-        title: 'Sobre Nosotros — Enfoque STEAM, Valores y Clubes',
+        title: 'Sobre Nosotros: Enfoque STEAM, Valores y Clubes',
         category: 'Institucional',
         snippet:
           'Aprendizaje Basado en Proyectos, Brigada Ecológica, Club de Computación, Club de Inglés MCER y Robótica.',
@@ -90,7 +90,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
       },
       {
         id: 'sec-whatsapp',
-        title: 'Contáctanos por WhatsApp — Calle Arenales #210, Sucre',
+        title: 'Contáctanos por WhatsApp (Calle Arenales #210, Sucre)',
         category: 'Contacto Directo',
         snippet: `Atención administrativa directa al ${INSTITUTION_INFO.phone} • ${INSTITUTION_INFO.email}.`,
         action: 'whatsapp',
@@ -194,7 +194,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             <div className="max-h-[65vh] overflow-y-auto divide-y divide-[#C8CDD2]/45">
               {results.length === 0 ? (
                 <div className="p-8 text-center text-sm text-[#334155]">
-                  No encontramos resultados para <strong>“{query}”</strong>. Prueba con{' '}
+                  No encontramos resultados para <strong>"{query}"</strong>. Prueba con{' '}
                   <em>inicial</em>, <em>2027</em>, <em>robótica</em> o <em>FICAM</em>.
                 </div>
               ) : (
